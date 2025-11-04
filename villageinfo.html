@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="./Img/main_logo.png" />
+    <title>
+      शिघ्रे  | ग्रामपंचायत |मुरुड पंचायत समिती | ग्रामिण स्वराज्य संस्था
+    </title>
+
+    <meta
+      name="description"
+      content="शिघ्रे 
+
+, ग्रामपंचायत ही मुरुड पंचायत समिती अंतर्गत येणारी एक ग्रामिण स्वराज्य संस्था आहे"
+    />
+
+    <link
+      rel="canonical"
+      href="https://vihoor.aaplipanchayat.com/
+
+"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles/Navbar.css" />
+    <link rel="stylesheet" href="./styles/Homepage.css" />
+    <link rel="stylesheet" href="./styles/Footer.css" />
+    <link rel="stylesheet" href="./styles/villageinfo.css" />
+    <link rel="stylesheet" href="./styles/PopupLogo.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <div
+      id="header-placeholder"
+      data-include-html="./includes/header.html"
+    ></div>
+
+    <!-- Main Content Area -->
+    <div class="village-search-container" id="searchContainer">
+      <div class="village-search-box">
+        <div class="village-search-input-group">
+          <i class="fas fa-search village-search-icon"></i>
+          <input
+            type="text"
+            class="village-search-input"
+            placeholder="गावाची माहिती शोधा..."
+            id="searchInput"
+          />
+          <button
+            type="button"
+            class="village-clear-search"
+            id="clearSearch"
+            style="display: none"
+          >
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+      </div>
+
+      <div
+        class="village-search-results-dropdown"
+        id="searchResults"
+        style="display: none"
+      >
+        <div class="village-search-results-header">
+          <span id="searchResultsTitle">शोध निकाल: ""</span>
+          <button class="village-close-results" id="closeResults">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+
+        <div class="village-search-results-body">
+          <div class="village-search-results-list" id="searchResultsList">
+            <!-- Results will be populated here -->
+          </div>
+          <div class="village-no-results" id="noResults" style="display: none">
+            <i class="fas fa-search village-no-results-icon"></i>
+            <p id="noResultsText">साठी कोणतेही निकाल सापडले नाहीत</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="village-info-container">
+      <div class="village-info-content">
+        <h1 class="section-title text-center mt-4 mb-3" data-aos="fade-right">
+          🏡 शिघ्रे गावाची माहिती
+        </h1>
+
+        <!-- History Section -->
+        <div id="history" class="section card-section container mb-4">
+          <h2 class="section-subtitle mb-3" data-aos="fade-right">
+            📜 गावाचा इतिहास
+          </h2>
+          <div class="history-container">
+            <p data-aos="fade-up">
+               शिघ्रे , ग्रामपंचायत ही पंचायत समिती मुरुड अंतर्गत येते. 
+               शिघ्रे हे गाव ग्रामपंचायतीचे मुख्यालय आहे, ज्यामध्ये वाणदे , 
+               नागशेतया गावांचा समावेश आहे. गावाची लोकसंख्या २७३५ आहे.                                                                                                                                                                 
+            </p>
+
+            <!-- <p data-aos="fade-up">
+              विहूर हे गाव महाराष्ट्र राज्यातील रायगड जिल्ह्यात मुरुड
+              तालुक्यातील एक गाव आहे. हे जिल्हा मुख्यालय रायगड पासून सुमारे ५०
+              किमी अंतरावर आणि तालुका मुख्यालय मुरुड पासून सुमारे २ किमी अंतरावर
+              आहे. प्रशासकीय दृष्ट्या विहूर हे स्वतःचे ग्रामपंचायत केंद्र आहे.
+              पोस्टल सेवा:विहूर गावाचा पिन कोड ४०२४०१आहे. या गावासाठीची पोस्टल
+              सेवा मुरुड सब ऑफिस (S.O.) द्वारे पुरवली जाते.या गावाच्या आसपासची
+              काही महत्त्वाची गावे मोरे(more),सरणे(sarne),नांदगाव
+              (Nandgaon),मझगाव(mazgaon) आहेत. जवळची मोठी शहरे: विहूर गावापासून
+              मुरुड हे शहर जवळ आहेत.
+            </p> -->
+            <h2
+              id="local-life"
+              class="section-subtitle mb-3"
+              data-aos="fade-right"
+            >
+              लोकजीवन माहिती
+            </h2>
+            <p data-aos="fade-up">
+              सादगीपूर्ण जीवन: येथील लोक निसर्गाच्या सानिध्यात, 
+              साधे आणि सरळ जीवन जगतात. त्यांची जीवनशैली कमी गरजांवर आधारित आहे.
+              शेतीवर आधारित अर्थव्यवस्था: या भागातील लोकांचा मुख्य व्यवसाय शेती आहे. 
+               भात, पिके घेतली जातात.
+            </p>
+          </div>
+
+          <div class="info-grid my-3">
+            <div data-aos="fade-right">
+              <i class="fas fa-water text-info me-2"></i>
+              पाणीपुरवठा नियमित
+            </div>
+            <div data-aos="fade-right">
+              <i class="fas fa-road text-success me-2"></i>
+              100% काँक्रिटिकृत रस्ते
+            </div>
+            <div data-aos="fade-right">
+              <i class="fas fa-trash me-2"></i>
+              दैनिक कचरा संकलन
+            </div>
+            <div data-aos="fade-right">
+              <i class="fas fa-users text-info me-2"></i>
+              विविध धर्माचे लोक एकत्र
+            </div>
+          </div>
+        </div>
+
+        <!-- Gram Panchayat Info -->
+        <div id="gram-panchayat" class="section container card-section mb-4">
+          <h2 class="section-subtitle" data-aos="fade-right">
+            ग्रामपंचायतीची सर्वसाधारण माहिती
+          </h2>
+
+          <div class="info-grid">
+            <div data-aos="fade-right" class="info-grid-item">
+              <i class="fas fa-home"></i>
+              <strong>ग्रामपंचायतीचे नाव:</strong>
+              <div class="info-value">शिघ्रे </div>
+            </div>
+
+            <div data-aos="fade-right" class="info-grid-item">
+              <i class="fas fa-calendar-alt"></i>
+              <strong>स्थापना:</strong>
+              <div class="info-value">Pending</div>
+            </div>
+
+            <div data-aos="fade-right" class="info-grid-item">
+              <i class="fas fa-envelope"></i>
+              <strong>Email ID:</strong>
+              <div class="info-value">gpshighre8@gmail.com</div>
+            </div>
+
+            <div data-aos="fade-right" class="info-grid-item">
+              <i class="fas fa-barcode"></i>
+              <strong>सेन्सस कोड:</strong>
+              <div class="info-value">Pending</div>
+            </div>
+
+            <div data-aos="fade-right" class="info-grid-item">
+              <i class="fas fa-road"></i>
+              <strong>तालुक्यापासून अंतर:</strong>
+              <div class="info-value">Pending</div>
+            </div>
+
+            <div data-aos="fade-right" class="info-grid-item">
+              <i class="fas fa-city"></i>
+              <strong>जिल्हा मुख्यालयापासून अंतर:</strong>
+              <div class="info-value">Pending</div>
+            </div>
+
+            <div data-aos="fade-right" class="info-grid-item">
+              <i class="fas fa-store"></i>
+              <strong>स्वस्त धान्य दुकान:</strong>
+              <div class="info-value">१</div>
+            </div>
+
+            <div data-aos="fade-right" class="info-grid-item">
+              <i class="fas fa-school"></i>
+              <strong>प्राथमिक शाळा:</strong>
+              <div class="info-value">
+                ३ जिल्हा परिषद मराठी शाळा व १ हायस्कूल.
+              </div>
+            </div>
+
+            <div data-aos="fade-right" class="info-grid-item">
+              <i class="fas fa-baby"></i>
+              <strong>अंगणवाडी केंद्र:</strong>
+              <div class="info-value">६</div>
+            </div>
+            <div data-aos="fade-right" class="info-grid-item">
+              <i class="fas fa-baby"></i>
+              <strong>वार्ड संख्या :</strong>
+              <div class="info-value">३</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Population -->
+        <div id="population" class="section container card-section mb-4">
+          <h3 class="section-subtitle" data-aos="fade-right">लोकसंख्या</h3>
+          <div class="table-responsive">
+            <table class="info-table population-table">
+              <thead data-aos="fade-down">
+                <tr>
+                  <th><i class="fas fa-list"></i> तपशील</th>
+                  <th><i class="fas fa-male text-info"></i> पुरुष</th>
+                  <th><i class="fas fa-female text-pink"></i> स्त्रिया</th>
+                  <th><i class="fas fa-users text-success"></i> एकूण</th>
+                </tr>
+              </thead>
+              <tbody data-aos="fade-up">
+                <tr>
+                  <td>एकुण लोकसंख्या</td>
+                  <td>१३०९</td>
+                  <td>१४०९</td>
+                  <td>२७३५</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      // Initialize AOS
+      document.addEventListener("DOMContentLoaded", function () {
+        if (typeof AOS !== "undefined") {
+          AOS.init({
+            duration: 1000,
+            once: false,
+            easing: "ease-in-out",
+          });
+        }
+
+        // Search data for village information
+        const villageSearchData = [
+          {
+            id: 1,
+            title: "गावाचा इतिहास",
+            category: "इतिहास",
+            description: "शिघ्रे  गावाचा संपूर्ण इतिहास",
+            keywords: ["इतिहास", "स्थापना", "ऐतिहासिक", "विकास"],
+            link: "#history",
+          },
+          {
+            id: 2,
+            title: "लोकजीवन माहिती",
+            category: "संस्कृती",
+            description: "गावातील लोकजीवन, संस्कृती आणि परंपरा",
+            keywords: ["लोकजीवन", "संस्कृती", "परंपरा", "जीवनशैली"],
+            link: "#local-life",
+          },
+          {
+            id: 3,
+            title: "ग्रामपंचायत माहिती",
+            category: "प्रशासन",
+            description: "ग्रामपंचायतीची सर्वसाधारण माहिती",
+            keywords: ["ग्रामपंचायत", "स्थापना", "ईमेल", "सेन्सस कोड"],
+            link: "#gram-panchayat",
+          },
+          {
+            id: 4,
+            title: "लोकसंख्या",
+            category: "आकडेवारी",
+            description: "गावातील एकूण लोकसंख्या, पुरुष-स्त्री प्रमाण",
+            keywords: ["लोकसंख्या", "पुरुष", "स्त्रिया", "एकूण", "संख्या"],
+            link: "#population",
+          },
+          {
+            id: 5,
+            title: "सुविधा",
+            category: "सुविधा",
+            description: "गावातील विविध सुविधा आणि सार्वजनिक सेवा",
+            keywords: ["सुविधा", "पाणी", "वीज", "रस्ते", "कचरा"],
+            link: "#facilities",
+          },
+        ];
+
+        // DOM Elements
+        const searchInput = document.getElementById("searchInput");
+        const clearSearch = document.getElementById("clearSearch");
+        const searchResults = document.getElementById("searchResults");
+        const searchResultsList = document.getElementById("searchResultsList");
+        const noResults = document.getElementById("noResults");
+        const noResultsText = document.getElementById("noResultsText");
+        const searchResultsTitle =
+          document.getElementById("searchResultsTitle");
+        const closeResults = document.getElementById("closeResults");
+        const searchContainer = document.getElementById("searchContainer");
+
+        // Search functionality
+        function handleSearch(e) {
+          const searchTerm = e.target.value;
+
+          if (searchTerm.trim() === "") {
+            searchResults.style.display = "none";
+            clearSearch.style.display = "none";
+            return;
+          }
+
+          clearSearch.style.display = "block";
+
+          const results = villageSearchData.filter(
+            (item) =>
+              item.keywords?.some((keyword) =>
+                keyword.toLowerCase().includes(searchTerm.toLowerCase())
+              ) ||
+              item.title?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+              item.category?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+              item.description?.toLowerCase().includes(searchTerm.toLowerCase())
+          );
+
+          searchResultsTitle.textContent = `शोध निकाल: "${searchTerm}"`;
+
+          if (results.length > 0) {
+            searchResultsList.innerHTML = "";
+            results.slice(0, 8).forEach((result) => {
+              const resultElement = document.createElement("div");
+              resultElement.className = "village-search-result-item";
+              resultElement.innerHTML = `
+                            <div class="village-result-content">
+                                <div class="village-result-header">
+                                    <h6 class="village-result-title">${result.title}</h6>
+                                    <span class="village-result-category">${result.category}</span>
+                                </div>
+                                <p class="village-result-description">${result.description}</p>
+                            </div>
+                            <i class="fas fa-chevron-right village-result-arrow"></i>
+                        `;
+              resultElement.addEventListener("click", () =>
+                handleResultClick(result)
+              );
+              searchResultsList.appendChild(resultElement);
+            });
+            searchResults.style.display = "block";
+            noResults.style.display = "none";
+          } else {
+            searchResults.style.display = "block";
+            noResults.style.display = "block";
+            noResultsText.textContent = `'${searchTerm}' साठी कोणतेही निकाल सापडले नाहीत`;
+          }
+        }
+
+        function handleResultClick(result) {
+          searchResults.style.display = "none";
+          searchInput.value = "";
+          clearSearch.style.display = "none";
+
+          if (result.link) {
+            const element = document.querySelector(result.link);
+            if (element) {
+              element.scrollIntoView({ behavior: "smooth" });
+            }
+          }
+        }
+
+        function clearSearchInput() {
+          searchInput.value = "";
+          searchResults.style.display = "none";
+          clearSearch.style.display = "none";
+        }
+
+        function closeResultsPanel() {
+          searchResults.style.display = "none";
+        }
+
+        // Close dropdown when clicking outside
+        function handleClickOutside(event) {
+          if (searchContainer && !searchContainer.contains(event.target)) {
+            searchResults.style.display = "none";
+          }
+        }
+
+        // Event listeners
+        searchInput.addEventListener("input", handleSearch);
+        searchInput.addEventListener("focus", function () {
+          if (searchInput.value.trim() !== "") {
+            searchResults.style.display = "block";
+          }
+        });
+        clearSearch.addEventListener("click", clearSearchInput);
+        closeResults.addEventListener("click", closeResultsPanel);
+        document.addEventListener("mousedown", handleClickOutside);
+      });
+    </script>
+
+    <!-- Footer -->
+    <div
+      id="footer-placeholder"
+      data-include-html="./includes/footer.html"
+    ></div>
+    <script src="./includes/include.js"></script>
+
+    <!-- Add Required Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+      // Initialize AOS
+      document.addEventListener("DOMContentLoaded", function () {
+        if (typeof AOS !== "undefined") {
+          AOS.init({
+            duration: 1000,
+            once: true,
+            easing: "ease-in-out",
+          });
+        }
+      });
+
+      // Accessibility Functions
+      let currentFontSize = 100;
+      let isHighContrast = false;
+      let speech = null;
+
+      function toggleAccessibility() {
+        const panel = document.getElementById("accessibility-panel");
+        if (panel.style.display === "none" || panel.style.display === "") {
+          panel.style.display = "block";
+        } else {
+          panel.style.display = "none";
+        }
+      }
+
+      function increaseFontSize() {
+        currentFontSize += 10;
+        if (currentFontSize > 150) currentFontSize = 150;
+        document.body.style.fontSize = currentFontSize + "%";
+      }
+
+      function decreaseFontSize() {
+        currentFontSize -= 10;
+        if (currentFontSize < 80) currentFontSize = 80;
+        document.body.style.fontSize = currentFontSize + "%";
+      }
+
+      function toggleHighContrast() {
+        isHighContrast = !isHighContrast;
+        if (isHighContrast) {
+          document.body.style.filter = "contrast(150%) brightness(110%)";
+        } else {
+          document.body.style.filter = "none";
+        }
+      }
+
+      function readAloud() {
+        if ("speechSynthesis" in window) {
+          // Stop any ongoing speech
+          window.speechSynthesis.cancel();
+
+          // Get page content (simplified for demo)
+          const content = document.body.innerText;
+
+          // Create and configure speech
+          const utterance = new SpeechSynthesisUtterance(content);
+          utterance.rate = 0.9;
+          utterance.pitch = 1;
+          utterance.volume = 0.8;
+
+          // Speak the text
+          window.speechSynthesis.speak(utterance);
+          speech = utterance;
+        } else {
+          alert("Sorry, your browser does not support text-to-speech.");
+        }
+      }
+
+      function stopReading() {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+      }
+
+      function resetAccessibility() {
+        currentFontSize = 100;
+        isHighContrast = false;
+        document.body.style.fontSize = "100%";
+        document.body.style.filter = "none";
+        document.body.classList.remove("dark-mode");
+        stopReading();
+      }
+
+      // Close panel when clicking outside
+      document.addEventListener("click", function (event) {
+        const panel = document.getElementById("accessibility-panel");
+        const button = document.querySelector(".accessibility-btn");
+
+        if (
+          panel.style.display === "block" &&
+          !panel.contains(event.target) &&
+          !button.contains(event.target)
+        ) {
+          panel.style.display = "none";
+        }
+      });
+
+      // Simple visitor counter
+      let visitorCount = 12896;
+      function updateVisitorCounter() {
+        visitorCount++;
+        document.getElementById("visitorCounter").textContent =
+          visitorCount.toLocaleString("en-IN");
+      }
+
+      // Update counter on page load
+      updateVisitorCounter();
+    </script>
+    <div id="popupOverlay" class="popup-overlay" style="display: none">
+      <div class="popup-content">
+        <button class="close-btn" id="closePopup">&times;</button>
+        <img src="./Img/popup.jpeg" alt="Popup" class="popup-image" />
+      </div>
+    </div>
+
+    <script>
+      // Add this script to each HTML page
+      document.addEventListener("DOMContentLoaded", function () {
+        const popupOverlay = document.getElementById("popupOverlay");
+        const closePopup = document.getElementById("closePopup");
+
+        // Check if page was reloaded or it's first visit
+        const isReloaded = performance.navigation.type === 1;
+        const hasSeenPopup = sessionStorage.getItem("hasSeenPopup");
+
+        // Show popup on first visit OR page reload
+        if (!hasSeenPopup || isReloaded) {
+          popupOverlay.style.display = "flex";
+          sessionStorage.setItem("hasSeenPopup", "true");
+        }
+
+        closePopup.addEventListener("click", function () {
+          popupOverlay.style.display = "none";
+        });
+
+        popupOverlay.addEventListener("click", function (e) {
+          if (e.target === popupOverlay) {
+            popupOverlay.style.display = "none";
+          }
+        });
+
+        // Close with Escape key
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && popupOverlay.style.display === "flex") {
+            popupOverlay.style.display = "none";
+          }
+        });
+      });
+    </script>
+    <script type="text/javascript">
+      function googleTranslateElementInit() {
+        new google.translate.TranslateElement(
+          {
+            pageLanguage: "mr",
+            includedLanguages: "mr,en",
+            layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+          },
+          "google_translate_element"
+        );
+      }
+    </script>
+    <script
+      type="text/javascript"
+      src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
+    ></script>
+  </body>
+</html>

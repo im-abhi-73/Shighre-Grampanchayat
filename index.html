@@ -1,0 +1,2820 @@
+<!DOCTYPE html>
+<html lang="mr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="./Img/main_logo.png" />
+    <title>
+      शिघ्रे | ग्रामपंचायत |मुरुड पंचायत समिती | ग्रामिण स्वराज्य संस्था
+    </title>
+
+    <meta
+      name="description"
+      content="शिघ्रे, ग्रामपंचायत ही मुरुड पंचायत समिती अंतर्गत येणारी एक ग्रामिण स्वराज्य संस्था आहे"
+    />
+
+    <link rel="canonical" href="https://vihoorr.aaplipanchayat.com/" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles/Navbar.css" />
+    <link rel="stylesheet" href="./styles/weather.css" />
+    <link rel="stylesheet" href="./styles/facilities.css" />
+    <link rel="stylesheet" href="./styles/videosection.css" />
+    <link rel="stylesheet" href="./styles/govtsec.css" />
+    <link rel="stylesheet" href="./styles/EAlert.css" />
+    <link rel="stylesheet" href="./styles/Footer.css" />
+    <link rel="stylesheet" href="./styles/media.css" />
+    <link rel="stylesheet" href="./styles/plantation.css" />
+    <link rel="stylesheet" href="./styles/Homepage.css" />
+    <link rel="stylesheet" href="./styles/PopupLogo.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+
+    <style>
+      /* Beautiful Carousel Styles */
+      .beautiful-carousel {
+        position: relative;
+        width: 100%;
+        height: 80vh;
+        overflow: hidden;
+        margin-bottom: 0;
+        background: #000;
+      }
+
+      .carousel-container {
+        position: relative;
+        width: 100%;
+        height: 100%;
+      }
+
+      .carousel-slide {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        transition: opacity 1s ease-in-out;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .carousel-slide.active {
+        opacity: 1;
+      }
+
+      .slide-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .image-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          to bottom,
+          rgba(0, 0, 0, 0.2),
+          rgba(0, 0, 0, 0.6)
+        );
+        z-index: 1;
+      }
+
+      .slide-content {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        z-index: 2;
+      }
+
+      .caption-container {
+        text-align: center;
+        color: white;
+        max-width: 800px;
+        padding: 0 20px;
+      }
+
+      .caption-badge {
+        display: inline-block;
+        background: rgba(255, 193, 7, 0.9);
+        color: #000;
+        padding: 8px 20px;
+        border-radius: 30px;
+        font-weight: bold;
+        margin-bottom: 20px;
+        font-size: 14px;
+        letter-spacing: 1px;
+      }
+
+      .caption-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 15px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        line-height: 1.2;
+      }
+
+      .caption-subtitle {
+        font-size: 1.3rem;
+        margin-bottom: 25px;
+        opacity: 0.9;
+      }
+
+      .caption-line {
+        width: 80px;
+        height: 3px;
+        background: #ffc107;
+        margin: 0 auto 25px;
+      }
+
+      .btn-explore {
+        background: rgba(255, 193, 7, 0.9);
+        color: #000;
+        border: none;
+        padding: 12px 30px;
+        border-radius: 30px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .btn-explore:hover {
+        background: #ffc107;
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .carousel-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(255, 255, 255, 0.2);
+        border: none;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 20px;
+        cursor: pointer;
+        z-index: 10;
+        transition: all 0.3s ease;
+      }
+
+      .carousel-nav:hover {
+        background: rgba(255, 255, 255, 0.3);
+      }
+
+      .carousel-prev {
+        left: 20px;
+      }
+
+      .carousel-next {
+        right: 20px;
+      }
+
+      .carousel-indicators {
+        position: absolute;
+        bottom: 30px;
+        left: 0;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        z-index: 10;
+      }
+
+      .carousel-indicator {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.5);
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      .carousel-indicator.active {
+        background: #ffc107;
+        transform: scale(1.2);
+      }
+
+      .carousel-progress {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: rgba(255, 255, 255, 0.2);
+        z-index: 10;
+      }
+
+      .carousel-progress-bar {
+        height: 100%;
+        width: 0%;
+        background: #ffc107;
+        transition: width 0.1s linear;
+      }
+
+      /* Responsive adjustments */
+      @media (max-width: 768px) {
+        .beautiful-carousel {
+          height: 60vh;
+        }
+
+        .caption-title {
+          font-size: 1.8rem;
+        }
+
+        .caption-subtitle {
+          font-size: 1rem;
+        }
+
+        .carousel-nav {
+          width: 40px;
+          height: 40px;
+          font-size: 16px;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .beautiful-carousel {
+          height: 50vh;
+        }
+
+        .caption-title {
+          font-size: 1.5rem;
+        }
+
+        .caption-subtitle {
+          font-size: 0.9rem;
+        }
+
+        .btn-explore {
+          padding: 10px 20px;
+          font-size: 14px;
+        }
+      }
+
+      :root {
+        --primary: #1a237e;
+        --secondary: #ff6f00;
+        --accent: #00c853;
+        --light: #e3f2fd;
+        --dark: #0d47a1;
+        --text: #212121;
+        --background: #bbdefb;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        background-color: #f5f5f5;
+      }
+
+      .content {
+        flex: 1;
+        padding: 2rem;
+      }
+
+      .page-title {
+        color: var(--primary);
+        font-weight: 700;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        margin-bottom: 1.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <!--Navbar-->
+    <div
+      id="header-placeholder"
+      data-include-html="./includes/header.html"
+    ></div>
+
+    <!-- Beautiful Carousel -->
+    <div class="beautiful-carousel">
+      <div class="carousel-container">
+        <!-- Slide 1 -->
+        <div class="carousel-slide active">
+          <img
+            src="https://picsum.photos/400/300?random=2"
+            alt="Slide 1"
+            class="slide-image"
+          />
+          <div class="image-overlay"></div>
+          <div class="slide-content">
+            <div class="caption-container">
+              <div class="caption-content">
+                <p class="caption-title">
+                  "शिघ्रे ग्रामपंचायत मध्ये आपले स्वागत आहे."
+                </p>
+                <p class="caption-subtitle">
+                  सर्वांगीण विकासाच्या दिशेने सतत प्रयत्नशील
+                </p>
+                <div class="caption-line"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="carousel-slide">
+          <img
+            src="https://picsum.photos/400/300?random=2"
+            alt="Slide 2"
+            class="slide-image"
+          />
+          <div class="image-overlay"></div>
+          <div class="slide-content">
+            <div class="caption-container">
+              <div class="caption-content">
+                <p class="caption-title">"ग्रामपंचायत शिघ्रे"</p>
+                <p class="caption-subtitle">सुशासन आणि सामुदायिक विकास</p>
+                <div class="caption-line"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="carousel-slide">
+          <img
+            src="https://picsum.photos/400/300?random=2"
+            alt="Slide 3"
+            class="slide-image"
+          />
+          <div class="image-overlay"></div>
+          <div class="slide-content">
+            <div class="caption-container">
+              <div class="caption-content">
+                <p class="caption-title">"शिघ्रे ग्रामपंचायत"</p>
+                <p class="caption-subtitle">शिघ्रे</p>
+                <div class="caption-line"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="carousel-slide">
+          <img
+            src="https://picsum.photos/400/300?random=2"
+            alt="Slide 4"
+            class="slide-image"
+          />
+          <div class="image-overlay"></div>
+          <div class="slide-content">
+            <div class="caption-container">
+              <div class="caption-content">
+                <p class="caption-title">
+                  "स्वच्छता अभियान अंतर्गत ग्रामपंचायतीचा उपक्रम"
+                </p>
+                <p class="caption-subtitle">स्वच्छ ग्राम - स्वस्थ ग्राम</p>
+                <div class="caption-line"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation Buttons -->
+        <button class="carousel-nav carousel-prev">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <button class="carousel-nav carousel-next">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+
+        <!-- Indicators -->
+      </div>
+    </div>
+
+    <!-- Search Section -->
+
+    <!-- Search and Weather Container -->
+    <div class="search-weather-container">
+      <!-- Weather Section - Left Side -->
+      <div class="weather-section mt-5">
+        <div class="weather-data">
+          <div class="weather-header">
+            <i class="fas fa-map-marker-alt"></i>
+            <span class="weather-locations">शिघ्रे रायगड </span>
+            <button class="weather-refresh-btn" title="Refresh weather">
+              <i class="fas fa-sync-alt"></i>
+            </button>
+          </div>
+          <div class="weather-main">
+            <div class="weather-icon-temp">
+              <i class="fas fa-cloud-sun"></i>
+              <div class="temperature">
+                <span class="temp-value">28°C</span>
+                <span class="temp-feels">जाणवते: 30°C</span>
+              </div>
+            </div>
+            <div class="weather-details">
+              <span class="weather-desc">सौम्य ढगाळ</span>
+              <div class="weather-stats">
+                <div class="weather-stat">
+                  <i class="fas fa-tint"></i>
+                  <span>65%</span>
+                </div>
+                <div class="weather-stat">
+                  <i class="fas fa-wind"></i>
+                  <span>3.5 m/s</span>
+                </div>
+                <div class="weather-stat">
+                  <i class="fas fa-gauge-high"></i>
+                  <span>1013 hPa</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="weather-sun-times">
+            <div class="sun-time">
+              <i class="fas fa-sun"></i>
+              <span>सूर्योदय: 06:15</span>
+            </div>
+            <div class="sun-time">
+              <i class="fas fa-moon"></i>
+              <span>सूर्यास्त: 18:45</span>
+            </div>
+          </div>
+          <div class="weather-timestamp">
+            <small>अद्ययावत: २८/१२/२०२३, १०:३० AM</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Search Section - Right Side -->
+      <div class="search-section">
+        <div class="search-box">
+          <div class="search-input-group">
+            <i class="fas fa-search search-icon"></i>
+            <input
+              type="text"
+              class="search-input"
+              placeholder="इथे शोधा..."
+              value=""
+            />
+            <button
+              type="button"
+              class="clear-search"
+              aria-label="Clear search"
+              style="display: none"
+            >
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Search Results Dropdown - Positioned below search box -->
+        <div class="search-results-dropdown" style="display: none">
+          <div class="search-results-header">
+            <span>शोध निकाल: ""</span>
+            <button class="close-results" aria-label="Close results">
+              <i class="fas fa-times"></i>
+            </button>
+          </div>
+
+          <div class="search-results-body">
+            <div class="no-results">
+              <i class="fas fa-search no-results-icon"></i>
+              <p>'' साठी कोणतेही निकाल सापडले नाहीत</p>
+              <small>कृपया वेगळे कीवर्ड वापरून पहा</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- About Section -->
+    <div id="about" class="container-fluid my-5">
+      <div class="container my-5">
+        <div class="card shadow-lg rounded-4 p-3" data-aos="fade-up">
+          <div class="row g-3">
+            <div class="col-md-8">
+              <h3 class="section-title mb-3" data-aos="fade-right">
+                गावा विषयी
+              </h3>
+              <p
+                style="font-size: 18px; text-align: justify; line-height: 1.7"
+                data-aos="fade-up"
+              >
+                शिघ्रे , ग्रामपंचायत ही पंचायत समिती मुरुड अंतर्गत येते.
+                 शिघ्रे हे गाव ग्रामपंचायतीचे मुख्यालय आहे, ज्यामध्ये वाणदे ,
+                  नागशेतया गावांचा समावेश आहे. गावाची लोकसंख्या २७३५ आहे.                                                                                                                                                                 
+              </p>
+              <!-- <p
+                style="font-size: 18px; text-align: justify; line-height: 1.7"
+                data-aos="fade-up"
+              >
+                मुरुड तालुक्यातील इतर प्रमुख पर्यटन स्थळांप्रमाणे, विहूर मध्ये
+                थेट या गावाच्या जवळच्या भागात काही विहूर आदिवासी पट्ट्यात आणि
+                सह्याद्रीच्या डोंगररांगांमध्ये वसलेले असल्यामुळे, इथले
+                निसर्गसौंदर्य खूप आल्हाददायक आहे.तसेच विहूर ड्याम प्रेक्षणीय
+                स्थळ आहे. विशेषतः पावसाळ्यात हा परिसर हिरवागार होतो आणि
+                डोंगरांमधून अनेक छोटे-मोठे धबधबे दिसतात. स्थानिक मंदिर:
+                गावामध्ये काही स्थानिक देवी-देवतांची मंदिरे आहेत, जी
+                स्थानिकांच्या श्रद्धेचे केंद्र आहेत. या ठिकाणी विविध
+                सण-उत्सवांच्या वेळी जत्रा भरते, ज्यामुळे स्थानिक संस्कृतीचा
+                अनुभव घेता येतो. थोडक्यात, विहूर हे स्वतः एक प्रमुख पर्यटन
+                केंद्र नसले तरी, येथील शांत आणि निसर्गरम्य वातावरण आहे
+              </p> -->
+            </div>
+
+            <!-- Important Links -->
+            <div id="important-links" class="col-md-4" data-aos="zoom-in-left">
+              <div class="card h-100 shadow-sm border-0 rounded-3">
+                <div class="card-header bg-primary text-white fw-bold">
+                  <i class="fas fa-link me-2"></i>महत्वाचे दुवे
+                </div>
+                <div class="card-body d-grid gap-2">
+                  <a
+                    href="https://www.india.gov.in/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-outline-primary btn-sm"
+                    >भारत सरकार</a
+                  >
+                  <a
+                    href="https://www.maharashtra.gov.in/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-outline-primary btn-sm"
+                    >महाराष्ट्र शासन</a
+                  >
+                  <a
+                    href="https://rdd.maharashtra.gov.in/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-outline-primary btn-sm"
+                    >ग्रामीण विकास व पंचायतराज विभाग</a
+                  >
+                  <a
+                    href="https://raigad.gov.in/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-outline-primary btn-sm"
+                    >जिल्हाधिकारी कार्यालय</a
+                  >
+                  <a
+                    href="https://www.raigadpolice.gov.in/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-outline-primary btn-sm"
+                    >रायगड पोलीस</a
+                  >
+                  <a
+                    href="https://aaplesarkar.mahaonline.gov.in/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-outline-primary btn-sm"
+                    >आपले सरकार सेवा</a
+                  >
+                  <a
+                    href="https://mahadbt.maharashtra.gov.in/login/login"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn-outline-primary btn-sm"
+                    >महा DBT</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Officers -->
+        <h3
+          id="officers"
+          class="section-title text-center mt-5 mb-3"
+          data-aos="fade-up"
+        >
+          ग्रामपंचायत अधिकारी
+        </h3>
+        <div class="officer-cards" data-aos="zoom-in">
+          <div class="officer-card" data-aos="zoom-in">
+            <img src="./Img/sarpanch.jpg" alt="श्रीमती. गुलाब श्रावण वाघमारे" />
+            <div class="card-body">
+              <h5 class="card-title">श्रीमती. गुलाब श्रावण वाघमारे</h5>
+              <p class="card-text">सरपंच</p>
+              <p class="card-text">
+                <i class="fas fa-phone me-2"></i>९८९०९३६८८५
+              </p>
+            </div>
+          </div>
+          <div class="officer-card" data-aos="zoom-in">
+            <img
+              src="./Img/upsarpanch.jpeg"
+              alt="श्री. हाफिज अ. कादिर कबले "
+            />
+            <div class="card-body">
+              <h5 class="card-title">श्री. हाफिज अ. कादिर कबले</h5>
+              <p class="card-text">उपसरपंच</p>
+              <p class="card-text">
+                <i class="fas fa-phone me-2"></i>pending
+              </p>
+            </div>
+          </div>
+          <div class="officer-card" data-aos="zoom-in">
+            <img src="./Img/officer.jpg" alt="श्री.संतोष पांडुरंग नागोठ्कर" />
+            <div class="card-body">
+              <h5 class="card-title">श्री. अमोल भालचंद्र पाटील </h5>
+              <p class="card-text">ग्रामपंचायत अधिकारी</p>
+              <p class="card-text">
+                <i class="fas fa-phone me-2"></i>९३२१६६६४२४
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Counters -->
+        <h3
+          id="counters"
+          class="section-title text-center mb-4"
+          data-aos="fade-up"
+        >
+          गावातील लोकसंख्या किती आहे
+        </h3>
+        <div class="row text-center mb-5" id="counter-ref">
+          <div class="col-6 col-md-3 mb-4" data-aos="flip-up">
+            <div class="counter-card">
+              <i class="fas fa-users fa-2x mb-2" style="color: #007bff"></i>
+              <h4 class="fw-bold" id="families-counter">0</h4>
+              <p>कुटुंबांची संख्या</p>
+            </div>
+          </div>
+          <div class="col-6 col-md-3 mb-4" data-aos="flip-up">
+            <div class="counter-card">
+              <i
+                class="fas fa-users-between-lines fa-2x mb-2"
+                style="color: #28a745"
+              ></i>
+              <h4 class="fw-bold" id="population-counter">0</h4>
+              <p>लोकसंख्या</p>
+            </div>
+          </div>
+          <div class="col-6 col-md-3 mb-4" data-aos="flip-up">
+            <div class="counter-card">
+              <i class="fas fa-male fa-2x mb-2" style="color: #17a2b8"></i>
+              <h4 class="fw-bold" id="male-counter">0</h4>
+              <p>पुरुष</p>
+            </div>
+          </div>
+          <div class="col-6 col-md-3 mb-4" data-aos="flip-up">
+            <div class="counter-card">
+              <i class="fas fa-female fa-2x mb-2" style="color: #e83e8c"></i>
+              <h4 class="fw-bold" id="female-counter"></h4>
+              <p>महिला</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Facilities Section -->
+        <div id="facilities" class="facilities-section">
+          <div class="facilities-container">
+            <h2 class="facilities-title" data-aos="fade-up">
+              🏢 गावातील सुविधा
+            </h2>
+            <p
+              class="facilities-subtitle"
+              data-aos="fade-up"
+              data-aos-delay="100"
+            >
+              शिघ्रे ग्रामपंचायत द्वारे पुरवल्या जाणाऱ्या उत्कृष्ट सुविधा
+            </p>
+
+            <div class="facilities-list">
+              <!-- Facility 1 -->
+              <div
+                class="facility-card image-left"
+                data-aos="fade-up"
+                data-aos-delay="0"
+              >
+                <div class="facility-image-section">
+                  <div class="facility-image-container">
+                    <img
+                      src="https://picsum.photos/id/1018/400/300"
+                      alt="२४ तास पाणी पुरवठा"
+                      class="facility-image"
+                    />
+                  </div>
+                </div>
+                <div class="facility-content-section">
+                  <div class="facility-header">
+                    <div
+                      class="facility-icon"
+                      style="background-color: #0d6efd"
+                    >
+                      💧
+                    </div>
+                    <h3 class="facility-title">२४ तास पाणी पुरवठा</h3>
+                  </div>
+                  <p class="facility-description">
+                    जलजीवन मिशन अंतर्गत पाणी पुरवठा योजना पूर्ण झाली असून,
+                    गावाला २४ तास पाणी पुरविले जाते.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Facility 2 -->
+              <div
+                class="facility-card image-right"
+                data-aos="fade-up"
+                data-aos-delay="100"
+              >
+                <div class="facility-image-section">
+                  <div class="facility-image-container">
+                    <img
+                      src="https://picsum.photos/id/1027/400/300"
+                      alt="घनकचरा व्यवस्थापन"
+                      class="facility-image"
+                    />
+                  </div>
+                </div>
+                <div class="facility-content-section">
+                  <div class="facility-header">
+                    <div
+                      class="facility-icon"
+                      style="background-color: #198754"
+                    >
+                      🗑️
+                    </div>
+                    <h3 class="facility-title">घनकचरा व्यवस्थापन</h3>
+                  </div>
+                  <p class="facility-description">
+                    गावातील कचरा ओला आणि सुका अशा प्रकारे वर्गीकरण करून डंपिंग
+                    ग्राऊंडवर व्यवस्थापन केले जाते.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Facility 3 -->
+              <div
+                class="facility-card image-left"
+                data-aos="fade-up"
+                data-aos-delay="200"
+              >
+                <div class="facility-image-section">
+                  <div class="facility-image-container">
+                    <img
+                      src="https://picsum.photos/id/1035/400/300"
+                      alt="रस्ते व्यवस्थापन"
+                      class="facility-image"
+                    />
+                  </div>
+                </div>
+                <div class="facility-content-section">
+                  <div class="facility-header">
+                    <div
+                      class="facility-icon"
+                      style="background-color: #fd7e14"
+                    >
+                      🛣️
+                    </div>
+                    <h3 class="facility-title">रस्ते व्यवस्थापन</h3>
+                  </div>
+                  <p class="facility-description">
+                    ग्रामपंचायतीचे सर्व मुख्य रस्ते डांबरी असून गावाचे सुशोभीकरण
+                    करण्यात आले आहे.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Facility 4 -->
+              <div
+                class="facility-card image-right"
+                data-aos="fade-up"
+                data-aos-delay="300"
+              >
+                <div class="facility-image-section">
+                  <div class="facility-image-container">
+                    <img
+                      src="https://picsum.photos/id/1041/400/300"
+                      alt="सुसज्ज स्मशानभूमी"
+                      class="facility-image"
+                    />
+                  </div>
+                </div>
+                <div class="facility-content-section">
+                  <div class="facility-header">
+                    <div
+                      class="facility-icon"
+                      style="background-color: #6f42c1"
+                    >
+                      🕊️
+                    </div>
+                    <h3 class="facility-title">सुसज्ज स्मशानभूमी</h3>
+                  </div>
+                  <p class="facility-description">
+                    स्मशानभूमी पक्क्या रस्त्याने जोडलेली असून सोलर पथदिव्यांची
+                    सुविधा उपलब्ध आहे.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Facility 5 -->
+              <div
+                class="facility-card image-left"
+                data-aos="fade-up"
+                data-aos-delay="400"
+              >
+                <div class="facility-image-section">
+                  <div class="facility-image-container">
+                    <img
+                      src="https://picsum.photos/id/1050/400/300"
+                      alt="डिजिटल शाळा"
+                      class="facility-image"
+                    />
+                  </div>
+                </div>
+                <div class="facility-content-section">
+                  <div class="facility-header">
+                    <div
+                      class="facility-icon"
+                      style="background-color: #e83e8c"
+                    >
+                      💻
+                    </div>
+                    <h3 class="facility-title">जिल्हा परिषद शाळा</h3>
+                  </div>
+                  <p class="facility-description">
+                    गावातील शाळा संगणक, प्रॉजेक्टर आणि Wi-Fi सुविधांसह डिजिटल
+                    बनविल्या आहेत.
+                  </p>
+                </div>
+              </div>
+
+               <!-- Facility 5 -->
+              <div
+                class="facility-card image-left"
+                data-aos="fade-up"
+                data-aos-delay="400"
+              >
+                <div class="facility-image-section">
+                  <div class="facility-image-container">
+                    <img
+                      src="https://picsum.photos/id/1050/400/300"
+                      alt="डिजिटल शाळा"
+                      class="facility-image"
+                    />
+                  </div>
+                </div>
+                <div class="facility-content-section">
+                  <div class="facility-header">
+                    <div
+                      class="facility-icon"
+                      style="background-color: #e83e8c"
+                    >
+                      💻
+                    </div>
+                    <h3 class="facility-title">माध्यमिक शाळा ( को.ए. सो. हायस्कूल वाणदे )</h3>
+                  </div>
+                  <p class="facility-description">
+                    गावातील शाळा संगणक, प्रॉजेक्टर आणि Wi-Fi सुविधांसह डिजिटल
+                    बनविल्या आहेत.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Facility 6 -->
+              <div
+                class="facility-card image-right"
+                data-aos="fade-up"
+                data-aos-delay="500"
+              >
+                <div class="facility-image-section">
+                  <div class="facility-image-container">
+                    <img
+                      src="https://picsum.photos/id/1062/400/300"
+                      alt="पथदिवे सुविधा"
+                      class="facility-image"
+                    />
+                  </div>
+                </div>
+                <div class="facility-content-section">
+                  <div class="facility-header">
+                    <div
+                      class="facility-icon"
+                      style="background-color: #ffc107"
+                    >
+                      💡
+                    </div>
+                    <h3 class="facility-title">पथदिवे सुविधा</h3>
+                  </div>
+                  <p class="facility-description">
+                    ग्रामपंचायत क्षेत्रातील सर्व रस्त्यांवर एलईडी पथदिवे
+                    बसविण्यात आले आहेत.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Facility 7 -->
+              <div
+                class="facility-card image-left"
+                data-aos="fade-up"
+                data-aos-delay="600"
+              >
+                <div class="facility-image-section">
+                  <div class="facility-image-container">
+                    <img
+                      src="https://picsum.photos/id/1074/400/300"
+                      alt="सांडपाणी व्यवस्थापन"
+                      class="facility-image"
+                    />
+                  </div>
+                </div>
+                <div class="facility-content-section">
+                  <div class="facility-header">
+                    <div
+                      class="facility-icon"
+                      style="background-color: #20c997"
+                    >
+                      🌊
+                    </div>
+                    <h3 class="facility-title">सांडपाणी व्यवस्थापन</h3>
+                  </div>
+                  <p class="facility-description">
+                    गावातील सांडपाणी निचरा करण्यासाठी पक्क्या गटारींची सोय
+                    करण्यात आलेली आहे.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gallery Section -->
+        <h3 class="section-title text-center mb-4" data-aos="fade-up">
+          चित्रदालन
+        </h3>
+        <div
+          id="gallery"
+          class="row row-cols-1 row-cols-sm-2 row-cols-md-4 g-3 mb-3"
+          data-aos="fade-up"
+        >
+          <!-- First 4 visible images -->
+          <div class="col">
+            <div
+              class="card shadow-sm position-relative gallery-card"
+              onclick="openImageModal('https://picsum.photos/400/300?random=1', 'शालेय विद्यार्थी')"
+              style="
+                height: 250px;
+                cursor: pointer;
+                overflow: hidden;
+                border-radius: 0.5rem;
+              "
+              data-aos="zoom-in"
+            >
+              <img
+                src="https://picsum.photos/400/300?random=1"
+                alt="शालेय विद्यार्थी"
+                style="
+                  width: 100%;
+                  height: 100%;
+                  object-fit: cover;
+                  display: block;
+                "
+              />
+            </div>
+          </div>
+
+          <div class="col">
+            <div
+              class="card shadow-sm position-relative gallery-card"
+              onclick="openImageModal('https://picsum.photos/400/300?random=2', 'स्वातंत्र्यदिन उत्सव')"
+              style="
+                height: 250px;
+                cursor: pointer;
+                overflow: hidden;
+                border-radius: 0.5rem;
+              "
+              data-aos="zoom-in"
+            >
+              <img
+                src="https://picsum.photos/400/300?random=2"
+                alt="स्वातंत्र्यदिन उत्सव"
+                style="
+                  width: 100%;
+                  height: 100%;
+                  object-fit: cover;
+                  display: block;
+                "
+              />
+            </div>
+          </div>
+
+          <div class="col">
+            <div
+              class="card shadow-sm position-relative gallery-card"
+              onclick="openImageModal('https://picsum.photos/400/300?random=3', 'अंगणवाडी')"
+              style="
+                height: 250px;
+                cursor: pointer;
+                overflow: hidden;
+                border-radius: 0.5rem;
+              "
+              data-aos="zoom-in"
+            >
+              <img
+                src="https://picsum.photos/400/300?random=3"
+                alt="अंगणवाडी"
+                style="
+                  width: 100%;
+                  height: 100%;
+                  object-fit: cover;
+                  display: block;
+                "
+              />
+            </div>
+          </div>
+
+          <div class="col">
+            <div
+              class="card shadow-sm position-relative gallery-card"
+              onclick="openImageModal('https://picsum.photos/400/300?random=4', 'उपकेंद्र')"
+              style="
+                height: 250px;
+                cursor: pointer;
+                overflow: hidden;
+                border-radius: 0.5rem;
+              "
+              data-aos="zoom-in"
+            >
+              <img
+                src="https://picsum.photos/400/300?random=4"
+                alt="उपकेंद्र"
+                style="
+                  width: 100%;
+                  height: 100%;
+                  object-fit: cover;
+                  display: block;
+                "
+              />
+            </div>
+          </div>
+
+          <!-- Only one hidden image -->
+          <div class="col additional-gallery" style="display: none">
+            <div
+              class="card shadow-sm position-relative gallery-card"
+              onclick="openImageModal('https://picsum.photos/400/300?random=5', 'चाचणी प्रतिमा')"
+              style="
+                height: 250px;
+                cursor: pointer;
+                overflow: hidden;
+                border-radius: 0.5rem;
+              "
+            >
+              <img
+                src="https://picsum.photos/400/300?random=5"
+                alt="चाचणी प्रतिमा"
+                style="
+                  width: 100%;
+                  height: 100%;
+                  object-fit: cover;
+                  display: block;
+                "
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center mb-5">
+          <button class="btn btn-primary" onclick="toggleGallery()">
+            See More
+          </button>
+        </div>
+
+        <!-- Modal -->
+        <div id="gallery-modal" class="modal-overlay" style="display: none">
+          <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal()">
+              <i class="fas fa-times"></i>
+            </button>
+            <img id="modal-image" src="" alt="" class="modal-image" />
+            <div class="modal-info">
+              <h4 class="modal-title" id="modal-caption"></h4>
+            </div>
+          </div>
+        </div>
+        <!-- Video section-->
+
+        <!--Govt Section-->
+        <div class="government-officials-container">
+          <section class="officials-section">
+            <h2 class="section-main-title" data-aos="fade-up">शासन अधिकारी</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="200">
+              महाराष्ट्र शासन आणि ग्रामीण विकास विभाग
+            </p>
+
+            <div class="officials-grid">
+              <!-- State Official 1 -->
+              <div class="official-card" data-aos="zoom-in" data-aos-delay="0">
+                <div class="official-image-container">
+                  <img
+                    src="./Img/officer1.png"
+                    alt="श्री. देवेंद्र फडणवीस"
+                    class="official-image"
+                  />
+                </div>
+                <div class="official-content">
+                  <h3 class="official-name">श्री. देवेंद्र फडणवीस</h3>
+                  <p class="official-position-marathi">माननीय मुख्यमंत्री</p>
+                  <p class="official-position-english">
+                    Hon'ble Chief Minister
+                  </p>
+                  <p class="official-department">महाराष्ट्र शासन</p>
+                  <div class="official-divider"></div>
+                </div>
+              </div>
+
+              <!-- State Official 2 -->
+              <div
+                class="official-card"
+                data-aos="zoom-in"
+                data-aos-delay="100"
+              >
+                <div class="official-image-container">
+                  <img
+                    src="./Img/officer2.jpeg"
+                    alt="श्री. एकनाथ शिंदे"
+                    class="official-image"
+                  />
+                </div>
+                <div class="official-content">
+                  <h3 class="official-name">श्री. एकनाथ शिंदे</h3>
+                  <p class="official-position-marathi">माननीय उपमुख्यमंत्री</p>
+                  <p class="official-position-english">
+                    Hon'ble Deputy Chief Minister
+                  </p>
+                  <p class="official-department">महाराष्ट्र शासन</p>
+                  <div class="official-divider"></div>
+                </div>
+              </div>
+
+              <!-- State Official 3 -->
+              <div
+                class="official-card"
+                data-aos="zoom-in"
+                data-aos-delay="200"
+              >
+                <div class="official-image-container">
+                  <img
+                    src="./Img/officer3.jpeg"
+                    alt="श्री. अजित पवार"
+                    class="official-image"
+                  />
+                </div>
+                <div class="official-content">
+                  <h3 class="official-name">श्री. अजित पवार</h3>
+                  <p class="official-position-marathi">माननीय उपमुख्यमंत्री</p>
+                  <p class="official-position-english">
+                    Hon'ble Deputy Chief Minister
+                  </p>
+                  <p class="official-department">महाराष्ट्र शासन</p>
+                  <div class="official-divider"></div>
+                </div>
+              </div>
+
+              <!-- State Official 4 -->
+              <div
+                class="official-card"
+                data-aos="zoom-in"
+                data-aos-delay="300"
+              >
+                <div class="official-image-container">
+                  <img
+                    src="./Img/officer4.png"
+                    alt="श्री. जयकुमार गोरे"
+                    class="official-image"
+                  />
+                </div>
+                <div class="official-content">
+                  <h3 class="official-name">श्री. जयकुमार गोरे</h3>
+                  <p class="official-position-marathi">माननीय मंत्री</p>
+                  <p class="official-position-english">Hon'ble Minister</p>
+                  <p class="official-department">
+                    ग्रामीण विकास व पंचायतराज विभाग
+                  </p>
+                  <div class="official-divider"></div>
+                </div>
+              </div>
+
+              <!-- State Official 5 -->
+              <div
+                class="official-card"
+                data-aos="zoom-in"
+                data-aos-delay="400"
+              >
+                <div class="official-image-container">
+                  <img
+                    src="./Img/officer5.png"
+                    alt="श्री. योगेश कदम"
+                    class="official-image"
+                  />
+                </div>
+                <div class="official-content">
+                  <h3 class="official-name">श्री. योगेश कदम</h3>
+                  <p class="official-position-marathi">माननीय राज्यमंत्री</p>
+                  <p class="official-position-english">
+                    Hon'ble Minister of State
+                  </p>
+                  <p class="official-department">
+                    ग्रामीण विकास व पंचायतराज विभाग
+                  </p>
+                  <div class="official-divider"></div>
+                </div>
+              </div>
+
+              <!-- State Official 6 -->
+              <div
+                class="official-card"
+                data-aos="zoom-in"
+                data-aos-delay="500"
+              >
+                <div class="official-image-container">
+                  <img
+                    src="./Img/officer6.png"
+                    alt="श्री. एकनाथ दवले"
+                    class="official-image"
+                  />
+                </div>
+                <div class="official-content">
+                  <h3 class="official-name">श्री. एकनाथ दवले</h3>
+                  <p class="official-position-marathi">प्रमुख सचिव</p>
+                  <p class="official-position-english">Principal Secretary</p>
+                  <p class="official-department">
+                    ग्रामीण विकास व पंचायतराज विभाग
+                  </p>
+                  <div class="official-divider"></div>
+                </div>
+              </div>
+              <div class="officials-grid">
+                <!-- District Official 1 -->
+                <div
+                  class="official-card"
+                  data-aos="zoom-in"
+                  data-aos-delay="0"
+                >
+                  <div class="official-image-container">
+                    <img
+                      src="./Img/jawale.jpg"
+                      alt="श्री. प्रजित नायर"
+                      class="official-image"
+                    />
+                  </div>
+                  <div class="official-content">
+                    <h3 class="official-name">
+                      श्री.किशन नारायणराव जावळे(IAS)
+                    </h3>
+                    <p class="official-position-marathi">
+                      जिल्हाधिकारी आणि जिल्हा दंडाधिकारी
+                    </p>
+                    <p class="official-position-english">
+                      District Collector & Magistrate
+                    </p>
+                    <p class="official-department">रायगड जिल्हा</p>
+                    <div class="official-divider"></div>
+                  </div>
+                </div>
+
+                <!-- District Official 2 -->
+                <div
+                  class="official-card"
+                  data-aos="zoom-in"
+                  data-aos-delay="100"
+                >
+                  <div class="official-image-container">
+                    <img
+                      src="./Img/dummy.png"
+                      alt="श्री. सत्यजित बडे"
+                      class="official-image"
+                    />
+                  </div>
+                  <div class="official-content">
+                    <h3 class="official-name">श्री. सत्यजित बडे</h3>
+                    <p class="official-position-marathi">
+                      अतिरिक्त जिल्हाधिकारी
+                    </p>
+                    <p class="official-position-english">
+                      Additional District Collector
+                    </p>
+                    <p class="official-department">रायगड जिल्हा</p>
+                    <div class="official-divider"></div>
+                  </div>
+                </div>
+
+                <!-- District Official 4 -->
+                <div
+                  class="official-card"
+                  data-aos="zoom-in"
+                  data-aos-delay="300"
+                >
+                  <div class="official-image-container">
+                    <img
+                      src="./Img/cheifexec.jpg"
+                      alt="श्री. मुरुंगनाथम एम"
+                      class="official-image"
+                    />
+                  </div>
+                  <div class="official-content">
+                    <h3 class="official-name">माननीय नेहा भोसले (आयएएस)</h3>
+                    <p class="official-position-marathi">
+                      मुख्य कार्यकारी अधिकारी
+                    </p>
+                    <p class="official-position-english">
+                      Chief Executive Officer
+                    </p>
+                    <p class="official-department">जिल्हा परिषद, रायगड</p>
+                    <div class="official-divider"></div>
+                  </div>
+                </div>
+
+                <!-- District Official 5 -->
+                <div
+                  class="official-card"
+                  data-aos="zoom-in"
+                  data-aos-delay="400"
+                >
+                  <div class="official-image-container">
+                    <img src="./Img/dummy.png" alt="" class="official-image" />
+                  </div>
+                  <div class="official-content">
+                    <h3 class="official-name">श्री. जालिंदर बाळासाहेब पठारे</h3>
+                    <p class="official-position-marathi">
+                      उप मुख्य कार्यकारी अधिकारी
+                    </p>
+                    <p class="official-position-english">
+                      Deputy Chief Executive Officer
+                    </p>
+                    <p class="official-department">जिल्हा परिषद, रायगड</p>
+                    <div class="official-divider"></div>
+                  </div>
+                </div>
+
+                <!-- District Official 6 -->
+                <div
+                  class="official-card"
+                  data-aos="zoom-in"
+                  data-aos-delay="500"
+                >
+                  <div class="official-image-container">
+                    <img src="./Img/dummy.png" alt="श" class="official-image" />
+                  </div>
+                  <div class="official-content">
+                    <h3 class="official-name">श्री. महादेव शिंदे</h3>
+                    <p class="official-position-marathi">ब्लॉक विकास अधिकारी</p>
+                    <p class="official-position-english">
+                      Block Development Officer
+                    </p>
+                    <p class="official-department">मुरुड तालुका</p>
+                    <div class="official-divider"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <script>
+          // Handle image loading errors
+          document.querySelectorAll(".official-image").forEach((img) => {
+            img.onerror = function () {
+              this.src =
+                "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23e67e22'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='18' fill='white'%3E🖼️%3C/text%3E%3C/svg%3E";
+              this.alt = "Image not available";
+            };
+          });
+        </script>
+
+        <!--E alert-->
+        <div
+          id="ealert"
+          class="container-fluid d-flex align-items-center justify-content-center py-4"
+          style="background-color: #ade8f4ff"
+        >
+          <div class="row w-100 justify-content-center align-items-center">
+            <!-- E-Davandi -->
+            <div
+              class="col-auto text-center mb-3"
+              style="
+                min-width: 180px;
+                max-width: 180px;
+                height: 140px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+            >
+              <div
+                class="service-card p-4"
+                style="
+                  width: 100%;
+                  height: 100%;
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  justify-content: center;
+                "
+              >
+                <i class="fas fa-bullhorn fa-2x text-dark mb-2"></i>
+                <a
+                  href="./gralert.html"
+                  class="text-decoration-none"
+                  target="_self"
+                >
+                  <div
+                    class="fw-bold text-dark"
+                    style="
+                      word-wrap: break-word;
+                      text-align: center;
+                      line-height: 1.2;
+                    "
+                  >
+                    ई - दवंडी
+                  </div>
+                </a>
+              </div>
+            </div>
+
+            <!-- E-Pramanpatra -->
+            <div
+              class="col-auto text-center mb-3"
+              style="
+                min-width: 180px;
+                max-width: 180px;
+                height: 140px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+            >
+              <div
+                class="service-card p-4"
+                style="
+                  width: 100%;
+                  height: 100%;
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  justify-content: center;
+                "
+              >
+                <i class="fas fa-certificate fa-2x text-success mb-2"></i>
+                <a href="#" class="text-decoration-none" target="_self">
+                  <div
+                    class="fw-bold text-dark"
+                    style="
+                      word-wrap: break-word;
+                      text-align: center;
+                      line-height: 1.2;
+                    "
+                  >
+                    ई - प्रमाणपत्र
+                  </div>
+                </a>
+              </div>
+            </div>
+
+            <!-- Grampanchayat Kar -->
+            <div
+              class="col-auto text-center mb-3"
+              style="
+                min-width: 180px;
+                max-width: 180px;
+                height: 140px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+            >
+              <div
+                class="service-card p-4"
+                style="
+                  width: 100%;
+                  height: 100%;
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  justify-content: center;
+                "
+              >
+                <i class="fas fa-receipt fa-2x text-warning mb-2"></i>
+                <a
+                  href="./taxcollect.html"
+                  class="text-decoration-none"
+                  target="_self"
+                >
+                  <div
+                    class="fw-bold text-dark"
+                    style="
+                      word-wrap: break-word;
+                      text-align: center;
+                      line-height: 1.2;
+                    "
+                  >
+                    ग्रामपंचायत कर
+                  </div>
+                </a>
+              </div>
+            </div>
+
+            <!-- Grampanchayat Ahaval -->
+            <div
+              class="col-auto text-center mb-3"
+              style="
+                min-width: 180px;
+                max-width: 180px;
+                height: 140px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+            >
+              <div
+                class="service-card p-4"
+                style="
+                  width: 100%;
+                  height: 100%;
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  justify-content: center;
+                "
+              >
+                <i class="fas fa-chart-bar fa-2x text-info mb-2"></i>
+                <a
+                  href="./services.html"
+                  class="text-decoration-none"
+                  target="_self"
+                >
+                  <div
+                    class="fw-bold text-dark"
+                    style="
+                      word-wrap: break-word;
+                      text-align: center;
+                      line-height: 1.2;
+                    "
+                  >
+                    ग्रामपंचायत अहवाल
+                  </div>
+                </a>
+              </div>
+            </div>
+
+            <!-- Maharashtra Police -->
+            <div
+              class="col-auto text-center mb-3"
+              style="
+                min-width: 180px;
+                max-width: 180px;
+                height: 140px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+            >
+              <div
+                class="service-card p-4"
+                style="
+                  width: 100%;
+                  height: 100%;
+                  display: flex;
+                  flex-direction: column;
+                  align-items: center;
+                  justify-content: center;
+                "
+              >
+                <img
+                  src="./Img/Logo_mp.png"
+                  alt="Maharashtra Police"
+                  class="service-icon mb-2"
+                  style="height: 32px; width: auto"
+                />
+                <a
+                  href="https://citizen.mahapolice.gov.in/citizen/mh/index.aspx"
+                  class="text-decoration-none"
+                  target="_blank"
+                >
+                  <div
+                    class="fw-bold text-dark"
+                    style="
+                      word-wrap: break-word;
+                      text-align: center;
+                      line-height: 1.2;
+                    "
+                  >
+                    महाराष्ट्र पोलीस
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Helpline Section -->
+        <div class="container-fluid my-5" id="helpline">
+          <div class="row g-4">
+            <!-- Helpline Numbers Card -->
+            <div class="col-md-6" data-aos="fade-right">
+              <div class="card shadow-lg border-0 h-100">
+                <div class="card-header bg-danger text-white">
+                  <h4 class="mb-0">
+                    <i class="fas fa-phone-alt me-2"></i>
+                    हेल्पलाइन क्रमांक
+                  </h4>
+                  <small class="opacity-75">टोल फ्री क्रमांक</small>
+                </div>
+                <div class="card-body">
+                  <div class="helpline-list">
+                    <!-- Helpline Item 1 -->
+                    <div
+                      class="helpline-item d-flex align-items-center p-3 border-bottom"
+                    >
+                      <div
+                        class="helpline-icon bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3"
+                        style="width: 50px; height: 50px"
+                      >
+                        <i class="fas fa-phone"></i>
+                      </div>
+                      <div class="flex-grow-1">
+                        <h6 class="mb-1 text-dark">मुख्य हेल्पलाइन</h6>
+                        <h5 class="mb-0 fw-bold">022-69718528</h5>
+                      </div>
+                    </div>
+
+                    <!-- Helpline Item 2 -->
+                    <div
+                      class="helpline-item d-flex align-items-center p-3 border-bottom"
+                    >
+                      <div
+                        class="helpline-icon bg-success text-white rounded-circle d-flex align-items-center justify-content-center me-3"
+                        style="width: 50px; height: 50px"
+                      >
+                        <i class="fas fa-shield-alt"></i>
+                      </div>
+                      <div class="flex-grow-1">
+                        <h6 class="mb-1 text-success">पोलीस</h6>
+                        <h5 class="mb-0 fw-bold">100</h5>
+                      </div>
+                    </div>
+
+                    <!-- Helpline Item 3 -->
+                    <div
+                      class="helpline-item d-flex align-items-center p-3 border-bottom"
+                    >
+                      <div
+                        class="helpline-icon bg-warning text-white rounded-circle d-flex align-items-center justify-content-center me-3"
+                        style="width: 50px; height: 50px"
+                      >
+                        <i class="fas fa-female"></i>
+                      </div>
+                      <div class="flex-grow-1">
+                        <h6 class="mb-1 text-warning">महिला संरक्षण</h6>
+                        <h5 class="mb-0 fw-bold">1091</h5>
+                      </div>
+                    </div>
+
+                    <!-- Helpline Item 4 -->
+                    <div
+                      class="helpline-item d-flex align-items-center p-3 border-bottom"
+                    >
+                      <div
+                        class="helpline-icon bg-info text-white rounded-circle d-flex align-items-center justify-content-center me-3"
+                        style="width: 50px; height: 50px"
+                      >
+                        <i class="fas fa-ambulance"></i>
+                      </div>
+                      <div class="flex-grow-1">
+                        <h6 class="mb-1 text-info">आपत्कालीन वैद्यकीय</h6>
+                        <h5 class="mb-0 fw-bold">108</h5>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="text-center mt-4">
+                    <a
+                      href="./impnumbers.html"
+                      class="btn btn-outline-danger text-decoration-none"
+                    >
+                      अधिक हेल्पलाइन क्रमांक
+                      <i class="fas fa-chevron-right ms-1"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Important Forms Card -->
+            <div class="col-md-6" data-aos="fade-left">
+              <div class="card shadow-lg border-0 h-100">
+                <div class="card-header bg-success text-white">
+                  <h4 class="mb-0">
+                    <i class="fas fa-file-alt me-2"></i>
+                    महत्वाचे फॉर्म
+                  </h4>
+                </div>
+                <div class="card-body">
+                  <div class="forms-list">
+                    <!-- Form Item 1 -->
+                    <div
+                      class="form-item d-flex align-items-center justify-content-between p-3 border-bottom"
+                    >
+                      <div class="d-flex align-items-center">
+                        <div
+                          class="file-icon bg-dark text-white rounded d-flex align-items-center justify-content-center me-3"
+                          style="width: 45px; height: 45px"
+                        >
+                          <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <div>
+                          <a
+                            href="#"
+                            class="text-decoration-none"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <h6 class="mb-1 text-dark">
+                              रमाई आवास योजना अर्ज फॉर्म
+                            </h6>
+                          </a>
+                          <small class="text-muted">PDF - 245 KB</small>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Form Item 2 -->
+                    <div
+                      class="form-item d-flex align-items-center justify-content-between p-3 border-bottom"
+                    >
+                      <div class="d-flex align-items-center">
+                        <div
+                          class="file-icon bg-success text-white rounded d-flex align-items-center justify-content-center me-3"
+                          style="width: 45px; height: 45px"
+                        >
+                          <i class="fas fa-file-word"></i>
+                        </div>
+                        <div>
+                          <a
+                            href="#"
+                            class="text-decoration-none"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <h6 class="mb-1 text-success">
+                              वारसान स्वघोषणा पत्र फॉर्म
+                            </h6>
+                          </a>
+                          <small class="text-muted">DOC - 180 KB</small>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Form Item 3 -->
+                    <div
+                      class="form-item d-flex align-items-center justify-content-between p-3 border-bottom"
+                    >
+                      <div class="d-flex align-items-center">
+                        <div
+                          class="file-icon bg-warning text-white rounded d-flex align-items-center justify-content-center me-3"
+                          style="width: 45px; height: 45px"
+                        >
+                          <i class="fas fa-file-contract"></i>
+                        </div>
+                        <div>
+                          <a
+                            href="#"
+                            class="text-decoration-none"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <h6 class="mb-1 text-warning">
+                              वि वि घोषणा पत्र फॉर्म
+                            </h6>
+                          </a>
+                          <small class="text-muted">PDF - 320 KB</small>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Form Item 4 -->
+                    <div
+                      class="form-item d-flex align-items-center justify-content-between p-3 border-bottom"
+                    >
+                      <div class="d-flex align-items-center">
+                        <div
+                          class="file-icon bg-info text-white rounded d-flex align-items-center justify-content-center me-3"
+                          style="width: 45px; height: 45px"
+                        >
+                          <i class="fas fa-file-signature"></i>
+                        </div>
+                        <div>
+                          <a
+                            href="#"
+                            class="text-decoration-none"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <h6 class="mb-1 text-info">शबरी घरकुल फॉर्म</h6>
+                          </a>
+                          <small class="text-muted">PDF - 275 KB</small>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="text-center mt-4">
+                    <a href="#" target="_blank" rel="noopener noreferrer">
+                      <button class="btn btn-outline-success">
+                        सर्व फॉर्म पहा
+                        <i class="fas fa-external-link-alt ms-1"></i>
+                      </button>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Icon Carousel -->
+        <div class="icon-carousel mb-5 overflow-hidden" data-aos="fade-up">
+          <div class="icon-track d-flex">
+            <!-- Icons will be dynamically added here -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div
+      id="footer-placeholder"
+      data-include-html="./includes/footer.html"
+    ></div>
+
+    <!-- Add Required Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="./includes/include.js"></script>
+
+    <script>
+      // Initialize AOS
+      document.addEventListener("DOMContentLoaded", function () {
+        if (typeof AOS !== "undefined") {
+          AOS.init({
+            duration: 1000,
+            once: true,
+            easing: "ease-in-out",
+          });
+        }
+      });
+
+      // Accessibility Functions
+      let currentFontSize = 100;
+      let isHighContrast = false;
+      let speech = null;
+
+      function toggleAccessibility() {
+        const panel = document.getElementById("accessibility-panel");
+        if (panel.style.display === "none" || panel.style.display === "") {
+          panel.style.display = "block";
+        } else {
+          panel.style.display = "none";
+        }
+      }
+
+      function increaseFontSize() {
+        currentFontSize += 10;
+        if (currentFontSize > 150) currentFontSize = 150;
+        document.body.style.fontSize = currentFontSize + "%";
+      }
+
+      function decreaseFontSize() {
+        currentFontSize -= 10;
+        if (currentFontSize < 80) currentFontSize = 80;
+        document.body.style.fontSize = currentFontSize + "%";
+      }
+
+      function toggleHighContrast() {
+        isHighContrast = !isHighContrast;
+        if (isHighContrast) {
+          document.body.style.filter = "contrast(150%) brightness(110%)";
+        } else {
+          document.body.style.filter = "none";
+        }
+      }
+
+      function readAloud() {
+        if ("speechSynthesis" in window) {
+          // Stop any ongoing speech
+          window.speechSynthesis.cancel();
+
+          // Get page content (simplified for demo)
+          const content = document.body.innerText;
+
+          // Create and configure speech
+          const utterance = new SpeechSynthesisUtterance(content);
+          utterance.rate = 0.9;
+          utterance.pitch = 1;
+          utterance.volume = 0.8;
+
+          // Speak the text
+          window.speechSynthesis.speak(utterance);
+          speech = utterance;
+        } else {
+          alert("Sorry, your browser does not support text-to-speech.");
+        }
+      }
+
+      function stopReading() {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+      }
+
+      function resetAccessibility() {
+        currentFontSize = 100;
+        isHighContrast = false;
+        document.body.style.fontSize = "100%";
+        document.body.style.filter = "none";
+        document.body.classList.remove("dark-mode");
+        stopReading();
+      }
+
+      // Close panel when clicking outside
+      document.addEventListener("click", function (event) {
+        const panel = document.getElementById("accessibility-panel");
+        const button = document.querySelector(".accessibility-btn");
+
+        if (
+          panel.style.display === "block" &&
+          !panel.contains(event.target) &&
+          !button.contains(event.target)
+        ) {
+          panel.style.display = "none";
+        }
+      });
+
+      // Simple visitor counter
+      let visitorCount = 12896;
+      function updateVisitorCounter() {
+        visitorCount++;
+        document.getElementById("visitorCounter").textContent =
+          visitorCount.toLocaleString("en-IN");
+      }
+
+      // Update counter on page load
+      updateVisitorCounter();
+    </script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+      // Initialize AOS
+      AOS.init({
+        duration: 2000,
+        once: false,
+        easing: "ease-in-out",
+      });
+
+      // Beautiful Carousel Functionality
+      document.addEventListener("DOMContentLoaded", function () {
+        const slides = document.querySelectorAll(".carousel-slide");
+        const indicators = document.querySelectorAll(".carousel-indicator");
+        const prevBtn = document.querySelector(".carousel-prev");
+        const nextBtn = document.querySelector(".carousel-next");
+        const progressBar = document.querySelector(".carousel-progress-bar");
+
+        let currentSlide = 0;
+        let slideInterval;
+        const slideDuration = 5000; // 5 seconds per slide
+
+        // Function to show a specific slide
+        function showSlide(index) {
+          // Hide all slides
+          slides.forEach((slide) => slide.classList.remove("active"));
+          indicators.forEach((indicator) =>
+            indicator.classList.remove("active")
+          );
+
+          // Show the selected slide
+          slides[index].classList.add("active");
+          indicators[index].classList.add("active");
+
+          // Reset progress bar
+          if (progressBar) {
+            progressBar.style.width = "0%";
+            setTimeout(() => {
+              progressBar.style.transition = `width ${slideDuration}ms linear`;
+              progressBar.style.width = "100%";
+            }, 50);
+          }
+
+          currentSlide = index;
+        }
+
+        // Function to show next slide
+        function nextSlide() {
+          let nextIndex = (currentSlide + 1) % slides.length;
+          showSlide(nextIndex);
+        }
+
+        // Function to show previous slide
+        function prevSlide() {
+          let prevIndex = (currentSlide - 1 + slides.length) % slides.length;
+          showSlide(prevIndex);
+        }
+
+        // Start automatic sliding
+        function startSlideShow() {
+          slideInterval = setInterval(nextSlide, slideDuration);
+        }
+
+        // Stop automatic sliding
+        function stopSlideShow() {
+          clearInterval(slideInterval);
+        }
+
+        // Event listeners for navigation
+        prevBtn.addEventListener("click", () => {
+          stopSlideShow();
+          prevSlide();
+          startSlideShow();
+        });
+
+        nextBtn.addEventListener("click", () => {
+          stopSlideShow();
+          nextSlide();
+          startSlideShow();
+        });
+
+        // Event listeners for indicators
+        indicators.forEach((indicator, index) => {
+          indicator.addEventListener("click", () => {
+            stopSlideShow();
+            showSlide(index);
+            startSlideShow();
+          });
+        });
+
+        // Pause on hover
+        const carousel = document.querySelector(".beautiful-carousel");
+        carousel.addEventListener("mouseenter", stopSlideShow);
+        carousel.addEventListener("mouseleave", startSlideShow);
+
+        // Add click handlers for explore buttons
+        document.querySelectorAll(".btn-explore").forEach((button, index) => {
+          button.addEventListener("click", function () {
+            const sections = ["#about", "#officers", "#gallery", "#facilities"];
+            const targetSection = document.querySelector(sections[index]);
+            if (targetSection) {
+              targetSection.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+              });
+            }
+          });
+        });
+
+        // Initialize the carousel
+        showSlide(0);
+        startSlideShow();
+      });
+
+      // Counter functionality
+      let counterStarted = false;
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries[0].isIntersecting && !counterStarted) {
+            counterStarted = true;
+            const targets = {
+              families: 649,
+              population: 2620,
+              male: 1233,
+              female: 1387,
+            };
+            const duration = 1000;
+            const steps = 60;
+            let currentStep = 0;
+
+            const counterInterval = setInterval(() => {
+              if (currentStep <= steps) {
+                document.getElementById("families-counter").textContent =
+                  Math.floor((targets.families / steps) * currentStep);
+                document.getElementById("population-counter").textContent =
+                  Math.floor((targets.population / steps) * currentStep);
+                document.getElementById("male-counter").textContent =
+                  Math.floor((targets.male / steps) * currentStep);
+                document.getElementById("female-counter").textContent =
+                  Math.floor((targets.female / steps) * currentStep);
+                currentStep++;
+              } else {
+                clearInterval(counterInterval);
+              }
+            }, duration / steps);
+          }
+        },
+        { threshold: 0.3 }
+      );
+
+      if (document.getElementById("counter-ref")) {
+        observer.observe(document.getElementById("counter-ref"));
+      }
+
+      // Modal functionality
+      let showAllGallery = false;
+
+      function toggleGallery() {
+        const additionalImages = document.querySelectorAll(
+          ".additional-gallery"
+        );
+        const button = document.querySelector(".btn-primary");
+
+        showAllGallery = !showAllGallery;
+
+        additionalImages.forEach((img) => {
+          img.style.display = showAllGallery ? "block" : "none";
+        });
+
+        button.textContent = showAllGallery ? "See Less" : "See More";
+      }
+
+      function openImageModal(src, caption) {
+        document.getElementById("gallery-modal").style.display = "flex";
+        document.getElementById("modal-image").src = src;
+        document.getElementById("modal-caption").textContent = caption;
+        document.body.classList.add("modal-open");
+      }
+
+      function closeModal() {
+        document.getElementById("gallery-modal").style.display = "none";
+        document.body.classList.remove("modal-open");
+      }
+
+      // Close modal when clicking overlay
+      document
+        .getElementById("gallery-modal")
+        .addEventListener("click", function (e) {
+          if (e.target === this) closeModal();
+        });
+
+      // Escape key to close modal
+      document.addEventListener("keydown", function (e) {
+        if (
+          e.key === "Escape" &&
+          document.getElementById("gallery-modal").style.display === "flex"
+        ) {
+          closeModal();
+        }
+      });
+
+      // Icon carousel setup
+      const icons = [
+        "sc1.png",
+        "sc2.png",
+        "sc3.png",
+        "sc4.png",
+        "sc5.png",
+        "sc6.png",
+        "sc7.png",
+        "sc8.png",
+        "sc9.png",
+        "sc10.png",
+        "sc11.png",
+        "sc12.png",
+      ];
+
+      const iconLinks = [
+        "https://majhivasundhara.in/en",
+        "https://maharashtra.gov.in/Site/1603/Government-Decisions",
+        "https://ataljal.mowr.gov.in/",
+        "https://logosofindia.blogspot.com/2025/01/sashakt-panchayat-satat-vikas.html",
+        "https://www.panchayatrajsevarth.maharashtra.gov.in/",
+        "http://mrsac.maharashtra.gov.in/jalyukt/",
+        "https://www.india.gov.in/",
+        "https://www.india.gov.in/",
+        "https://www.digitalindia.gov.in/",
+        "https://www.g20.in/en/",
+        "https://rdd.maharashtra.gov.in/",
+        "https://www.mahapwd.com/",
+      ];
+
+      const iconTrack = document.querySelector(".icon-track");
+      if (iconTrack) {
+        for (let i = 0; i < 24; i++) {
+          const iconIndex = i % 12;
+          const iconLink = document.createElement("a");
+          iconLink.href = iconLinks[iconIndex];
+          iconLink.target = "_blank";
+          iconLink.rel = "noopener noreferrer";
+          iconLink.className = "icon-link me-3";
+
+          const iconImg = document.createElement("img");
+          iconImg.src = `./Img/${icons[iconIndex]}`;
+          iconImg.className = "carousel-icon";
+          iconImg.alt = `Icon ${iconIndex + 1}`;
+
+          iconLink.appendChild(iconImg);
+          iconTrack.appendChild(iconLink);
+        }
+      }
+    </script>
+    <script>
+      // DOM elements // Weather API configuration
+      const searchInput = document.querySelector(".search-input");
+      const clearSearchBtn = document.querySelector(".clear-search");
+      const searchResults = document.querySelector(".search-results-dropdown");
+      const resultsHeader = searchResults.querySelector(
+        ".search-results-header span"
+      );
+      const resultsBody = searchResults.querySelector(".search-results-body");
+      const weatherRefreshBtn = document.querySelector(".weather-refresh-btn");
+      const weatherLocation = document.querySelector(".weather-location");
+      const tempValue = document.querySelector(".temp-value");
+      const tempFeels = document.querySelector(".temp-feels");
+      const weatherDesc = document.querySelector(".weather-desc");
+      const weatherIcon = document.querySelector(".weather-icon-temp i");
+      const humidityStat = document.querySelector(
+        ".weather-stat:nth-child(1) span"
+      );
+      const windStat = document.querySelector(
+        ".weather-stat:nth-child(2) span"
+      );
+      const pressureStat = document.querySelector(
+        ".weather-stat:nth-child(3) span"
+      );
+      const sunTimes = document.querySelector(".weather-sun-times");
+      const timestamp = document.querySelector(".weather-timestamp small");
+      const closeResultsBtn = document.querySelector(".close-results");
+
+      // Homepage content for searching
+      const homepageContent = [
+        {
+          id: 1,
+          title: "गावा विषयी",
+          category: "माहिती",
+          description:
+            " शिघ्रे , ग्रामपंचायत ही रायगड  जिल्हा परिषद,  मुरुड  पंचायत समिती अंतर्गत येणारी एक ग्रामिण स्वराज्य संस्था आहे.",
+          keywords: ["गाव", "शिघ्रे", "रायगड", "ग्रामपंचायत", "माहिती", "परिचय"],
+          link: "#about-section",
+          type: "internal",
+        },
+        {
+          id: 2,
+          title: "ग्रामपंचायत अधिकारी",
+          category: "अधिकारी",
+          description: "सरपंच, उपसरपंच आणि ग्रामपंचायत अधिकारी यांची माहिती",
+          keywords: [
+            "सरपंच",
+            "उपसरपंच",
+            "अधिकारी",
+            "संपर्क",
+            "चौलकर",
+            "नागोठ्कर",
+            "महाडिक",
+          ],
+          link: "#officers-section",
+          type: "internal",
+        },
+        {
+          id: 3,
+          title: "सुविधा आणि सेवा",
+          category: "सुविधा",
+          description:
+            "पाणी, वीज, रस्ते, आरोग्य केंद्र, शाळा, अंगणवाडी इत्यादी सुविधा",
+          keywords: [
+            "पाणी",
+            "वीज",
+            "रस्ते",
+            "आरोग्य",
+            "शाळा",
+            "अंगणवाडी",
+            "सुविधा",
+            "सेवा",
+          ],
+          link: "#facilities-section",
+          type: "internal",
+        },
+        {
+          id: 4,
+          title: "शासकीय योजना",
+          category: "योजना",
+          description:
+            "१५ वित्त आयोग, जल जीवन मिशन, प्रधान मंत्री आवास योजना, महात्मा गांधी रोजगार हमी योजना",
+          keywords: [
+            "योजना",
+            "जल जीवन",
+            "आवास",
+            "रोजगार",
+            "तांडा",
+            "वस्ती",
+            "रमाई",
+            "शबरी",
+          ],
+          link: "#schemes-section",
+          type: "internal",
+        },
+        {
+          id: 5,
+          title: "लोकसंख्या",
+          category: "माहिती",
+          description: "गावातील लोकसंख्या, कुटुंबांची संख्या, पुरुष-महिला गणना",
+          keywords: ["लोकसंख्या", "कुटुंब", "पुरुष", "महिला", "गणना", "संख्या"],
+          link: "#about-section",
+          type: "internal",
+        },
+        {
+          id: 6,
+          title: "स्वच्छता अभियान",
+          category: "कार्यक्रम",
+          description: "ग्रामपंचायत मध्ये चालू असलेले स्वच्छता अभियान",
+          keywords: ["स्वच्छता", "अभियान", "सफाई", "कचरा", "व्यवस्थापन"],
+          link: "#facilities-section",
+          type: "internal",
+        },
+      ];
+
+      // Event listeners
+      searchInput.addEventListener("input", handleSearch);
+      searchInput.addEventListener("focus", handleInputFocus);
+      clearSearchBtn.addEventListener("click", clearSearch);
+      weatherRefreshBtn.addEventListener("click", fetchWeatherData);
+      closeResultsBtn.addEventListener("click", closeResults);
+
+      // Close search results when clicking outside
+      document.addEventListener("click", function (event) {
+        if (!event.target.closest(".search-section")) {
+          closeResults();
+        }
+      });
+
+      // Keyboard navigation
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && searchResults.style.display === "block") {
+          closeResults();
+          searchInput.focus();
+        }
+      });
+
+      // Initialize weather data on page load
+      document.addEventListener("DOMContentLoaded", function () {
+        fetchWeatherData();
+      });
+
+      // Functions
+      function handleSearch(e) {
+        const searchTerm = e.target.value.trim();
+
+        if (searchTerm === "") {
+          closeResults();
+          clearSearchBtn.style.display = "none";
+          return;
+        }
+
+        clearSearchBtn.style.display = "block";
+
+        // Perform search
+        const results = performSearch(searchTerm);
+
+        // Update UI with results
+        updateSearchResults(searchTerm, results);
+      }
+
+      function performSearch(searchTerm) {
+        const lowerSearchTerm = searchTerm.toLowerCase();
+
+        return homepageContent.filter((item) => {
+          return (
+            item.title.toLowerCase().includes(lowerSearchTerm) ||
+            item.description.toLowerCase().includes(lowerSearchTerm) ||
+            item.keywords.some((keyword) =>
+              keyword.toLowerCase().includes(lowerSearchTerm)
+            ) ||
+            item.category.toLowerCase().includes(lowerSearchTerm)
+          );
+        });
+      }
+
+      function updateSearchResults(searchTerm, results) {
+        resultsHeader.textContent = `शोध निकाल: "${searchTerm}"`;
+
+        if (results.length > 0) {
+          // Clear previous results
+          resultsBody.innerHTML = "";
+
+          // Create results list
+          const resultsList = document.createElement("div");
+          resultsList.className = "search-results-list";
+
+          // Add each result to the list
+          results.forEach((result) => {
+            const resultItem = document.createElement("div");
+            resultItem.className = "search-result-item";
+            resultItem.setAttribute("role", "button");
+            resultItem.setAttribute("tabindex", "0");
+
+            resultItem.innerHTML = `
+                        <div class="result-content">
+                            <div class="result-header">
+                                <h6 class="result-title">${result.title}</h6>
+                                <span class="result-category">${
+                                  result.category
+                                }</span>
+                            </div>
+                            <p class="result-description">${
+                              result.description
+                            }</p>
+                            <div class="result-keywords">
+                                ${result.keywords
+                                  .slice(0, 3)
+                                  .map(
+                                    (keyword) =>
+                                      `<span class="keyword-tag">${keyword}</span>`
+                                  )
+                                  .join("")}
+                            </div>
+                        </div>
+                        <i class="fas fa-chevron-right result-arrow"></i>
+                    `;
+
+            resultItem.addEventListener("click", () =>
+              navigateToResult(result)
+            );
+            resultItem.addEventListener("keydown", (e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                navigateToResult(result);
+              }
+            });
+
+            resultsList.appendChild(resultItem);
+          });
+
+          resultsBody.appendChild(resultsList);
+        } else {
+          // Show no results message
+          resultsBody.innerHTML = `
+                    <div class="no-results">
+                        <i class="fas fa-search no-results-icon"></i>
+                        <p>'${searchTerm}' साठी कोणतेही निकाल सापडले नाहीत</p>
+                        <small>कृपया वेगळे कीवर्ड वापरून पहा</small>
+                    </div>
+                `;
+        }
+
+        // Show results dropdown
+        searchResults.style.display = "block";
+      }
+
+      function navigateToResult(result) {
+        console.log("Navigating to:", result);
+        closeResults();
+        searchInput.value = "";
+        clearSearchBtn.style.display = "none";
+
+        if (result.link) {
+          if (result.link.startsWith("#")) {
+            const element = document.querySelector(result.link);
+            if (element) {
+              element.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+              });
+            }
+          } else {
+            window.location.href = result.link;
+          }
+        }
+      }
+
+      function handleInputFocus() {
+        if (searchInput.value.trim() !== "") {
+          const searchTerm = searchInput.value.trim();
+          const results = performSearch(searchTerm);
+          updateSearchResults(searchTerm, results);
+        }
+      }
+
+      function clearSearch() {
+        searchInput.value = "";
+        closeResults();
+        clearSearchBtn.style.display = "none";
+        searchInput.focus();
+      }
+
+      function closeResults() {
+        searchResults.style.display = "none";
+      }
+
+      //weather
+      const WEATHER_CONFIG = {
+        apiKey: "c8fdcc2319595e62f2b13dad5b95ad7d",
+        lat: 18.3478, // Bhoighar, Raigad coordinates
+        lon: 72.9423,
+        city: "Vihoor",
+        units: "metric",
+        language: "mr",
+      };
+
+      async function fetchWeatherData() {
+        try {
+          // Show loading state
+          weatherRefreshBtn.querySelector("i").classList.add("fa-spin");
+
+          // Use coordinates instead of city name
+          const response = await fetch(
+            `https://api.openweathermap.org/data/2.5/weather?lat=${WEATHER_CONFIG.lat}&lon=${WEATHER_CONFIG.lon}&units=${WEATHER_CONFIG.units}&lang=${WEATHER_CONFIG.language}&appid=${WEATHER_CONFIG.apiKey}`
+          );
+
+          if (!response.ok) {
+            throw new Error(`Weather API error: ${response.status}`);
+          }
+
+          const data = await response.json();
+          updateWeatherUI(data);
+        } catch (error) {
+          console.error("Error fetching weather data:", error);
+          updateWeatherUIWithFallback();
+        } finally {
+          weatherRefreshBtn.querySelector("i").classList.remove("fa-spin");
+        }
+      }
+
+      function updateWeatherUI(data) {
+        // Force Bhoighar location name manually
+        weatherLocation.textContent = "शिघ्रे ,रायगड";
+
+        // Update temperature
+        tempValue.textContent = Math.round(data.main.temp) + "°C";
+        tempFeels.textContent =
+          "जाणवते: " + Math.round(data.main.feels_like) + "°C";
+
+        // Update weather description
+        weatherDesc.textContent = data.weather[0].description;
+
+        // Update weather icon
+        const iconClass = getWeatherIcon(data.weather[0].icon);
+        weatherIcon.className = iconClass;
+
+        // Update weather stats
+        humidityStat.textContent = data.main.humidity + "%";
+        windStat.textContent = data.wind.speed + " m/s";
+        pressureStat.textContent = data.main.pressure + " hPa";
+
+        // Update sunrise and sunset times
+        const sunriseTime = new Date(
+          data.sys.sunrise * 1000
+        ).toLocaleTimeString("mr-IN", {
+          hour: "2-digit",
+          minute: "2-digit",
+        });
+
+        const sunsetTime = new Date(data.sys.sunset * 1000).toLocaleTimeString(
+          "mr-IN",
+          {
+            hour: "2-digit",
+            minute: "2-digit",
+          }
+        );
+
+        sunTimes.innerHTML = `
+    <div class="sun-time">
+      <i class="fas fa-sun"></i>
+      <span>सूर्योदय: ${sunriseTime}</span>
+    </div>
+    <div class="sun-time">
+      <i class="fas fa-moon"></i>
+      <span>सूर्यास्त: ${sunsetTime}</span>
+    </div>
+  `;
+
+        // Update timestamp
+        const now = new Date();
+        timestamp.textContent = "अद्ययावत: " + now.toLocaleString("mr-IN");
+      }
+
+      function updateWeatherUIWithFallback() {
+        // Fallback data for Bhoighar
+        weatherLocation.textContent = "शिघ्रे, रायगड";
+        tempValue.textContent = "28°C";
+        tempFeels.textContent = "जाणवते: 30°C";
+        weatherDesc.textContent = "सौम्य ढगाळ";
+        weatherIcon.className = "fas fa-cloud-sun";
+        humidityStat.textContent = "65%";
+        windStat.textContent = "3.5 m/s";
+        pressureStat.textContent = "1013 hPa";
+
+        sunTimes.innerHTML = `
+    <div class="sun-time">
+      <i class="fas fa-sun"></i>
+      <span>सूर्योदय: 06:15</span>
+    </div>
+    <div class="sun-time">
+      <i class="fas fa-moon"></i>
+      <span>सूर्यास्त: 18:45</span>
+    </div>
+  `;
+
+        const now = new Date();
+        timestamp.textContent = "अद्ययावत: " + now.toLocaleString("mr-IN");
+      }
+
+      function getWeatherIcon(iconCode) {
+        const iconMap = {
+          "01d": "fas fa-sun",
+          "01n": "fas fa-moon",
+          "02d": "fas fa-cloud-sun",
+          "02n": "fas fa-cloud-moon",
+          "03d": "fas fa-cloud",
+          "03n": "fas fa-cloud",
+          "04d": "fas fa-cloud",
+          "04n": "fas fa-cloud",
+          "09d": "fas fa-cloud-rain",
+          "09n": "fas fa-cloud-rain",
+          "10d": "fas fa-cloud-sun-rain",
+          "10n": "fas fa-cloud-moon-rain",
+          "11d": "fas fa-bolt",
+          "11n": "fas fa-bolt",
+          "13d": "fas fa-snowflake",
+          "13n": "fas fa-snowflake",
+          "50d": "fas fa-smog",
+          "50n": "fas fa-smog",
+        };
+        return iconMap[iconCode] || "fas fa-cloud";
+      }
+
+      // Add event listener for refresh button
+      document
+        .getElementById("weatherRefreshBtn")
+        .addEventListener("click", fetchWeatherData);
+
+      // Fetch weather on page load
+      document.addEventListener("DOMContentLoaded", fetchWeatherData);
+    </script>
+
+    <!--video gallery-->
+    <script>
+      let showAllVideos = false;
+
+      function toggleVideos() {
+        const additionalVideos =
+          document.querySelectorAll(".additional-videos");
+        const button = document.querySelector(".btn-primary");
+
+        showAllVideos = !showAllVideos;
+
+        additionalVideos.forEach((video) => {
+          video.style.display = showAllVideos ? "block" : "none";
+        });
+
+        button.textContent = showAllVideos ? "See Less" : "See More";
+      }
+
+      function openVideoModal(type, content, caption) {
+        const modal = document.getElementById("video-modal");
+        const youtubePlayer = document.getElementById("youtube-player");
+        const localPlayer = document.getElementById("local-video-player");
+        const youtubeIframe = document.getElementById("youtube-iframe");
+        const localVideo = document.getElementById("local-video");
+        const captionElement = document.getElementById("video-caption");
+
+        // Hide both players first
+        youtubePlayer.style.display = "none";
+        localPlayer.style.display = "none";
+
+        if (type === "youtube") {
+          youtubeIframe.src = `https://www.youtube.com/embed/${content}?autoplay=1`;
+          youtubePlayer.style.display = "block";
+        } else if (type === "local") {
+          localVideo.src = content;
+          localPlayer.style.display = "block";
+        }
+
+        captionElement.textContent = caption;
+        modal.style.display = "flex";
+        document.body.classList.add("modal-open");
+      }
+
+      function closeVideoModal() {
+        const modal = document.getElementById("video-modal");
+        const youtubeIframe = document.getElementById("youtube-iframe");
+        const localVideo = document.getElementById("local-video");
+
+        // Stop videos
+        youtubeIframe.src = "";
+        localVideo.pause();
+        localVideo.currentTime = 0;
+
+        modal.style.display = "none";
+        document.body.classList.remove("modal-open");
+      }
+
+      // Close modal when clicking overlay
+      document
+        .getElementById("video-modal")
+        .addEventListener("click", function (e) {
+          if (e.target === this) closeVideoModal();
+        });
+
+      // Escape key to close modal
+      document.addEventListener("keydown", function (e) {
+        if (
+          e.key === "Escape" &&
+          document.getElementById("video-modal").style.display === "flex"
+        ) {
+          closeVideoModal();
+        }
+      });
+
+      document.querySelectorAll(".video-thumbnail img").forEach((img) => {
+        img.onerror = function () {
+          this.src =
+            "https://via.placeholder.com/300x200/007bff/ffffff?text=Video+Thumbnail";
+        };
+      });
+    </script>
+    <div id="popupOverlay" class="popup-overlay" style="display: none">
+      <div class="popup-content">
+        <button class="close-btn" id="closePopup">&times;</button>
+        <img src="./Img/popup.jpeg" alt="Popup" class="popup-image" />
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const popupOverlay = document.getElementById("popupOverlay");
+        const closePopup = document.getElementById("closePopup");
+
+        // Check if page was reloaded or it's first visit
+        const isReloaded = performance.navigation.type === 1;
+        const hasSeenPopup = sessionStorage.getItem("hasSeenPopup");
+
+        // Show popup on first visit OR page reload
+        if (!hasSeenPopup || isReloaded) {
+          popupOverlay.style.display = "flex";
+          sessionStorage.setItem("hasSeenPopup", "true");
+        }
+
+        closePopup.addEventListener("click", function () {
+          popupOverlay.style.display = "none";
+        });
+
+        popupOverlay.addEventListener("click", function (e) {
+          if (e.target === popupOverlay) {
+            popupOverlay.style.display = "none";
+          }
+        });
+
+        // Close with Escape key
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && popupOverlay.style.display === "flex") {
+            popupOverlay.style.display = "none";
+          }
+        });
+      });
+    </script>
+    <script type="text/javascript">
+      function googleTranslateElementInit() {
+        new google.translate.TranslateElement(
+          {
+            pageLanguage: "mr",
+            includedLanguages: "mr,en",
+            layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+          },
+          "google_translate_element"
+        );
+      }
+    </script>
+    <script
+      type="text/javascript"
+      src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
+    ></script>
+  </body>
+</html>

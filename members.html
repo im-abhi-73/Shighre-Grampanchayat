@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="./Img/main_logo.png" />
+    <title>
+      शिघ्रे | ग्रामपंचायत |मुरुड पंचायत समिती | ग्रामिण स्वराज्य संस्था
+    </title>
+
+    <meta
+      name="description"
+      content="शिघ्रे
+
+, ग्रामपंचायत ही मुरुड पंचायत समिती अंतर्गत येणारी एक ग्रामिण स्वराज्य संस्था आहे"
+    />
+
+    <link
+      rel="canonical"
+      href="https://vihoor.aaplipanchayat.com/
+
+"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles/Navbar.css" />
+    <link rel="stylesheet" href="./styles/Homepage.css" />
+    <link rel="stylesheet" href="./styles/Footer.css" />
+    <link rel="stylesheet" href="./styles/members.css" />
+    <link rel="stylesheet" href="./styles/PopupLogo.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <div
+      id="header-placeholder"
+      data-include-html="./includes/header.html"
+    ></div>
+
+    <!-- Main Content Area -->
+    <div class="container mt-5">
+      <!-- Search Bar -->
+      <div class="row mb-4">
+        <div class="col-12">
+          <div class="search-container" data-aos="fade-up">
+            <div class="member-search-wrapper position-relative">
+              <i class="fas fa-search member-search-icon"></i>
+              <input
+                type="text"
+                class="member-search-input"
+                id="searchInput"
+                placeholder="नाव किंवा पदनामानुसार शोधा..."
+              />
+              <button
+                class="btn btn-link member-search-clear position-absolute end-0"
+                id="clearSearch"
+                type="button"
+                style="display: none"
+              >
+                <i class="fas fa-times"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results Count -->
+      <div class="row mb-3" id="resultsCount" style="display: none">
+        <div class="col-12">
+          <p
+            class="text-muted results-count"
+            data-aos="fade-up"
+            id="resultsText"
+          >
+            <!-- Results text will be populated here -->
+          </p>
+        </div>
+      </div>
+
+      <!-- Village Employees -->
+      <h2 class="section-title text-center mb-4" data-aos="fade-right">
+        ग्रामस्तरिय कर्मचारी
+      </h2>
+
+      <div id="membersGrid">
+        <!-- Members will be populated here -->
+      </div>
+
+      <div
+        class="text-center py-5"
+        id="noResults"
+        style="display: none"
+        data-aos="fade-up"
+      >
+        <i class="fas fa-search fa-3x text-muted mb-3"></i>
+        <h4 class="text-muted">कोणतेही सदस्य सापडले नाहीत</h4>
+        <p class="text-muted">कृपया वेगळे शोधनाव वापरून पुन्हा प्रयत्न करा</p>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      // Initialize AOS
+      document.addEventListener("DOMContentLoaded", function () {
+        if (typeof AOS !== "undefined") {
+          AOS.init({
+            duration: 3000,
+            once: false,
+            easing: "ease-in-out",
+          });
+        }
+
+        // Village employees data
+        const villageEmployees = [
+          // गावाची कार्यकारणी (Governing Body)
+          {
+            id: 1,
+            name: "श्रीमती. गुलाब श्रावण वाघमारे",
+            position: "सरपंच",
+            contact: "9890936885",
+            photo: "./Img/sarpanch.jpg",
+          },
+          {
+            id: 2,
+            name: "श्री. हाफिज अ. कादिर कबले ",
+            position: "उपसरपंच",
+            contact: "pending",
+            photo: "./Img/upsarpanch.jpeg",
+          },
+          {
+            id: 3,
+            name: "श्री. अमोल भालचंद्र पाटील",
+            position: "ग्रामपंचायत अधिकारी",
+            contact: "9321666424",
+            photo: "./Img/officer.jpg",
+          },
+          {
+            id: 4,
+            name: "श्री. अमोल काशिनाथ पाटील",
+            position: "सदस्य नंबर 1",
+            contact: "8390398218",
+            photo: "./Img/dummy.png",
+          },
+          {
+            id: 5,
+            name: "श्रीमती.सुप्रिया महादेव दिवेकर ",
+            position: "सदस्य नंबर 2",
+            contact: "pending",
+            photo: "./Img/dummy.png",
+          },
+          {
+            id: 6,
+            name: "श्रीमती. चेतना जनार्दन मांदाडकर",
+            position: "सदस्य नंबर 3",
+            contact: "8554006301",
+            photo: "./Img/dummy.png",
+          },
+          {
+            id: 7,
+            name: "श्री. जनार्दन विठोबा  मांदाडकर",
+            position: "सदस्य नंबर 4",
+            contact: "8554006301",
+            photo: "./Img/dummy.png",
+          },
+          {
+            id: 8,
+            name: "श्रीमती. रुबिना निसार बिरवाडकर",
+            position: "सदस्य नंबर 5",
+            contact: "9272689609",
+            photo: "./Img/dummy.png",
+          },
+          {
+            id: 9,
+            name: "श्रीमती. अफसरी खालिद कबले ",
+            position: "सदस्य नंबर 6",
+            contact: "pending",
+            photo: "./Img/dummy.png",
+          },
+          {
+            id: 10,
+            name: "श्रीमती.  मिनाक्षी  स्वप्नील वारगे",
+            position: "सदस्य नंबर 7",
+            contact: "9765958491",
+            photo: "./Img/dummy.png",
+          },
+          {
+            id: 11,
+            name: "श्रीमती. रितू गणेश नाक्ती ",
+            position: "सदस्य नंबर 8",
+            contact: "7208209552",
+            photo: "./Img/dummy.png",
+          },
+
+          // ग्रामपंचायत कर्मचारी वृंद (Panchayat Staff)
+          {
+            id: 12,
+            name: "Pending",
+            position: "लिपिक",
+            contact: "Pending",
+            photo: "./Img/dummy.png",
+          },
+          {
+            id: 13,
+            name: "Pending",
+            position: "शिपाई",
+            contact: "Pending",
+            photo: "./Img/dummy.png",
+          },
+          {
+            id: 14,
+            name: "Pending",
+            position: "पा.पु. कर्मचारी",
+            contact: "Pending",
+            photo: "./Img/dummy.png",
+          },
+          {
+            id: 15,
+            name: "Pending",
+            position: "ग्राम रोजगार सहाय्यक",
+            contact: "Pending",
+            photo: "./Img/dummy.png",
+          },
+          {
+            id: 16,
+            name: "Pending",
+            position: "संगणक परिचालक",
+            contact: "Pending",
+            photo: "./Img/dummy.png",
+          },
+
+          // इतर अधिकारी (Other Officials)
+          {
+            id: 17,
+            name: "Pending",
+            position: "ग्राम म्हसूल अधिकारी (तलाठी)",
+            contact: "Pending",
+            photo: "./Img/dummy.png",
+          },
+          {
+            id: 18,
+            name: "Pending",
+            position: "कृषी सहायक",
+            contact: "Pending",
+            photo: "./Img/dummy.png",
+          },
+          {
+            id: 19,
+            name: "शेहजादी दखनी",
+            position: "आरोग्य सेवक",
+            contact: "8149229414",
+            photo: "./Img/dummy.png",
+          },
+
+          // आशा सेविका (ASHA Workers)
+          {
+            id: 20,
+            name: "सौ. निकिता निलेश गायकर",
+            position: "आशा सेविका No. 1",
+            contact: "8087476175",
+            photo: "./Img/dummy.png",
+          },
+          {
+            id: 21,
+            name: "सौ. रेश्मा सुजित माळी",
+            position: "आशा सेविका No. 2",
+            contact: "8975232466",
+            photo: "./Img/dummy.png",
+          },
+
+          // रेशनदुकानदार (Ration Shop Owners)
+          {
+            id: 22,
+            name: "Pending",
+            position: "रेशनदुकानदार No. 1",
+            contact: "Pending",
+            photo: "./Img/dummy.png",
+          },
+
+          // पोलीस पाटील (Police Patil)
+          {
+            id: 23,
+            name: "Pending",
+            position: "पोलीस पाटील No. 1",
+            contact: "Pending",
+            photo: "./Img/dummy.png",
+          },
+
+          // अंगणवाडी सेविका (Anganwadi Workers)
+          {
+            id: 24,
+            name: "Pending",
+            position: "अंगणवाडी सेविका No. 1",
+            contact: "Pending",
+            photo: "./Img/dummy.png",
+          },
+          {
+            id: 25,
+            name: "Pending",
+            position: "अंगणवाडी सेविका No. 2",
+            contact: "Pending",
+            photo: "./Img/dummy.png",
+          },
+          {
+            id: 26,
+            name: "Pending",
+            position: "अंगणवाडी सेविका No. 3",
+            contact: "Pending",
+            photo: "./Img/dummy.png",
+          },
+          {
+            id: 27,
+            name: "Pending",
+            position: "अंगणवाडी सेविका No. 4",
+            contact: "Pending",
+            photo: "./Img/dummy.png",
+          },
+
+          // शिक्षक माहिती (Teacher Information)
+          {
+            id: 28,
+            name: "Pending",
+            position: "शिक्षक No. 1 (मुख्याध्यापक)",
+            contact: "Pending",
+            photo: "./Img/dummy.png",
+          },
+          {
+            id: 29,
+            name: "Pending",
+            position: "शिक्षक No. 2 (वरिष्ठ शिक्षक)",
+            contact: "Pending",
+            photo: "./Img/dummy.png",
+          },
+          {
+            id: 30,
+            name: "Pending",
+            position: "शिक्षक No. 3",
+            contact: "Pending",
+            photo: "./Img/dummy.png",
+          },
+        ];
+        // DOM Elements
+        const searchInput = document.getElementById("searchInput");
+        const clearSearch = document.getElementById("clearSearch");
+        const resultsCount = document.getElementById("resultsCount");
+        const resultsText = document.getElementById("resultsText");
+        const membersGrid = document.getElementById("membersGrid");
+        const noResults = document.getElementById("noResults");
+
+        // Initial render
+        renderMembers(villageEmployees);
+
+        // Search functionality
+        function handleSearch(e) {
+          const searchTerm = e.target.value;
+
+          if (searchTerm.trim() === "") {
+            clearSearch.style.display = "none";
+            resultsCount.style.display = "none";
+            renderMembers(villageEmployees);
+            return;
+          }
+
+          clearSearch.style.display = "block";
+
+          const filteredMembers = villageEmployees.filter(
+            (member) =>
+              member.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+              member.position.toLowerCase().includes(searchTerm.toLowerCase())
+          );
+
+          updateResultsCount(filteredMembers.length, searchTerm);
+          renderMembers(filteredMembers);
+        }
+
+        function updateResultsCount(count, searchTerm) {
+          resultsCount.style.display = "block";
+          if (count === 0) {
+            resultsText.textContent =
+              "0 सदस्य सापडले - कृपया वेगळे शोध प्रयत्न करा";
+          } else {
+            resultsText.textContent = `${count} सदस्य सापडले`;
+          }
+        }
+
+        function renderMembers(members) {
+          if (members.length === 0) {
+            membersGrid.style.display = "none";
+            noResults.style.display = "block";
+            return;
+          }
+
+          membersGrid.style.display = "block";
+          noResults.style.display = "none";
+
+          membersGrid.innerHTML = `
+                    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4 mb-5">
+                        ${members
+                          .map(
+                            (member) => `
+                            <div class="col">
+                                <div class="card shadow-sm h-100 border-0 rounded-4 hover-card p-3 text-center" data-aos="fade-left">
+                                    <div class="avatar mb-3" data-aos="fade-left">
+                                        ${
+                                          member.photo
+                                            ? `<img src="${member.photo}" alt="${member.name}" class="img-fluid">`
+                                            : `<i class="fas fa-user-circle text-primary"></i>`
+                                        }
+                                    </div>
+                                    <h5 class="card-title fw-bold fs-5">${
+                                      member.name
+                                    }</h5>
+                                    <p class="card-text mb-2 text-secondary">${
+                                      member.position
+                                    }</p>
+                                    <p class="card-text text-primary fw-semibold">
+                                        <i class="fas fa-phone me-2"></i>
+                                        ${member.contact}
+                                    </p>
+                                </div>
+                            </div>
+                        `
+                          )
+                          .join("")}
+                    </div>
+                `;
+
+          // Re-initialize AOS for new elements
+          if (typeof AOS !== "undefined") {
+            AOS.refresh();
+          }
+        }
+
+        function clearSearchInput() {
+          searchInput.value = "";
+          clearSearch.style.display = "none";
+          resultsCount.style.display = "none";
+          renderMembers(villageEmployees);
+        }
+
+        // Event listeners
+        searchInput.addEventListener("input", handleSearch);
+        clearSearch.addEventListener("click", clearSearchInput);
+      });
+    </script>
+
+    <!-- Footer -->
+    <div
+      id="footer-placeholder"
+      data-include-html="./includes/footer.html"
+    ></div>
+    <script src="./includes/include.js"></script>
+
+    <!-- Add Required Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+      // Initialize AOS
+      document.addEventListener("DOMContentLoaded", function () {
+        if (typeof AOS !== "undefined") {
+          AOS.init({
+            duration: 1000,
+            once: true,
+            easing: "ease-in-out",
+          });
+        }
+      });
+
+      // Accessibility Functions
+      let currentFontSize = 100;
+      let isHighContrast = false;
+      let speech = null;
+
+      function toggleAccessibility() {
+        const panel = document.getElementById("accessibility-panel");
+        if (panel.style.display === "none" || panel.style.display === "") {
+          panel.style.display = "block";
+        } else {
+          panel.style.display = "none";
+        }
+      }
+
+      function increaseFontSize() {
+        currentFontSize += 10;
+        if (currentFontSize > 150) currentFontSize = 150;
+        document.body.style.fontSize = currentFontSize + "%";
+      }
+
+      function decreaseFontSize() {
+        currentFontSize -= 10;
+        if (currentFontSize < 80) currentFontSize = 80;
+        document.body.style.fontSize = currentFontSize + "%";
+      }
+
+      function toggleHighContrast() {
+        isHighContrast = !isHighContrast;
+        if (isHighContrast) {
+          document.body.style.filter = "contrast(150%) brightness(110%)";
+        } else {
+          document.body.style.filter = "none";
+        }
+      }
+
+      function readAloud() {
+        if ("speechSynthesis" in window) {
+          // Stop any ongoing speech
+          window.speechSynthesis.cancel();
+
+          // Get page content (simplified for demo)
+          const content = document.body.innerText;
+
+          // Create and configure speech
+          const utterance = new SpeechSynthesisUtterance(content);
+          utterance.rate = 0.9;
+          utterance.pitch = 1;
+          utterance.volume = 0.8;
+
+          // Speak the text
+          window.speechSynthesis.speak(utterance);
+          speech = utterance;
+        } else {
+          alert("Sorry, your browser does not support text-to-speech.");
+        }
+      }
+
+      function stopReading() {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+      }
+
+      function resetAccessibility() {
+        currentFontSize = 100;
+        isHighContrast = false;
+        document.body.style.fontSize = "100%";
+        document.body.style.filter = "none";
+        document.body.classList.remove("dark-mode");
+        stopReading();
+      }
+
+      // Close panel when clicking outside
+      document.addEventListener("click", function (event) {
+        const panel = document.getElementById("accessibility-panel");
+        const button = document.querySelector(".accessibility-btn");
+
+        if (
+          panel.style.display === "block" &&
+          !panel.contains(event.target) &&
+          !button.contains(event.target)
+        ) {
+          panel.style.display = "none";
+        }
+      });
+
+      // Simple visitor counter
+      let visitorCount = 12896;
+      function updateVisitorCounter() {
+        visitorCount++;
+        document.getElementById("visitorCounter").textContent =
+          visitorCount.toLocaleString("en-IN");
+      }
+
+      // Update counter on page load
+      updateVisitorCounter();
+    </script>
+    <div id="popupOverlay" class="popup-overlay" style="display: none">
+      <div class="popup-content">
+        <button class="close-btn" id="closePopup">&times;</button>
+        <img src="./Img/popup.jpeg" alt="Popup" class="popup-image" />
+      </div>
+    </div>
+
+    <script>
+      // Add this script to each HTML page
+      document.addEventListener("DOMContentLoaded", function () {
+        const popupOverlay = document.getElementById("popupOverlay");
+        const closePopup = document.getElementById("closePopup");
+
+        // Check if page was reloaded or it's first visit
+        const isReloaded = performance.navigation.type === 1;
+        const hasSeenPopup = sessionStorage.getItem("hasSeenPopup");
+
+        // Show popup on first visit OR page reload
+        if (!hasSeenPopup || isReloaded) {
+          popupOverlay.style.display = "flex";
+          sessionStorage.setItem("hasSeenPopup", "true");
+        }
+
+        closePopup.addEventListener("click", function () {
+          popupOverlay.style.display = "none";
+        });
+
+        popupOverlay.addEventListener("click", function (e) {
+          if (e.target === popupOverlay) {
+            popupOverlay.style.display = "none";
+          }
+        });
+
+        // Close with Escape key
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && popupOverlay.style.display === "flex") {
+            popupOverlay.style.display = "none";
+          }
+        });
+      });
+    </script>
+    <script type="text/javascript">
+      function googleTranslateElementInit() {
+        new google.translate.TranslateElement(
+          {
+            pageLanguage: "mr",
+            includedLanguages: "mr,en",
+            layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+          },
+          "google_translate_element"
+        );
+      }
+    </script>
+    <script
+      type="text/javascript"
+      src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
+    ></script>
+  </body>
+</html>

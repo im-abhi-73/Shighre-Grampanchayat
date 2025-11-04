@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="mr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="./Img/main_logo.png" />
+    <title>
+      शिघ्रे | ग्रामपंचायत |मुरुड पंचायत समिती | ग्रामिण स्वराज्य संस्था
+    </title>
+
+    <meta
+      name="description"
+      content="शिघ्रे
+
+, ग्रामपंचायत ही मुरुड पंचायत समिती अंतर्गत येणारी एक ग्रामिण स्वराज्य संस्था आहे"
+    />
+
+    <link
+      rel="canonical"
+      href="https://vihoor.aaplipanchayat.com/
+
+"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles/Navbar.css" />
+    <link rel="stylesheet" href="./styles/Homepage.css" />
+    <link rel="stylesheet" href="./styles/Footer.css" />
+    <link rel="stylesheet" href="./styles/members.css" />
+    <link rel="stylesheet" href="./styles/PopupLogo.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      /* Tax Collection Specific Styles */
+      .tax-collection-page {
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        min-height: 100vh;
+      }
+
+      .section-title {
+        color: #1a5276;
+        border-bottom: 3px solid #ffc107;
+        padding-bottom: 10px;
+        margin-bottom: 25px;
+        font-weight: 700;
+      }
+
+      .tax-message {
+        background: white;
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        margin-bottom: 30px;
+      }
+
+      .word-rotator {
+        color: #1a5276;
+        font-size: 1.5rem;
+        margin-bottom: 25px;
+      }
+
+      .payment-methods {
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+
+      .payment-method {
+        background: #f8f9fa;
+        padding: 15px;
+        border-radius: 10px;
+        min-width: 100px;
+        transition: transform 0.3s ease;
+      }
+
+      .payment-method:hover {
+        transform: translateY(-5px);
+        background: #e9ecef;
+      }
+
+      .payment-method i {
+        color: #1a5276;
+      }
+
+      .collapse-section {
+        margin-bottom: 20px;
+      }
+
+      .collapse-header {
+        background: linear-gradient(
+          135deg,
+          #1a5276 0%,
+          #2e86c1 100%
+        ) !important;
+        color: white;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: none !important;
+      }
+
+      .collapse-header:hover {
+        background: linear-gradient(
+          135deg,
+          #154360 0%,
+          #2471a3 100%
+        ) !important;
+      }
+
+      .collapse-content {
+        background: white;
+        border: 1px solid #dee2e6;
+      }
+
+      .coming-soon {
+        color: #6c757d;
+      }
+
+      /* Tax Images Styling - MODIFIED FOR SMALLER IMAGES */
+      .tax-image-container {
+        width: 100%;
+        max-width: 600px;
+        margin: 0 auto;
+        padding: 15px;
+      }
+
+      .tax-image {
+        width: 100%;
+        max-width: 400px;
+        height: auto;
+        border-radius: 8px;
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        border: 2px solid #1a5276;
+        transition: all 0.3s ease;
+        display: block;
+        margin: 0 auto;
+      }
+
+      .tax-image:hover {
+        transform: scale(1.02);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+      }
+
+      .tax-image-title {
+        text-align: center;
+        color: #1a5276;
+        font-weight: 600;
+        margin: 15px 0 10px 0;
+        font-size: 1.2rem;
+      }
+
+      .tax-image-description {
+        text-align: center;
+        color: #666;
+        margin-bottom: 15px;
+        font-size: 0.9rem;
+      }
+
+      .image-download-btn {
+        background: linear-gradient(135deg, #1a5276 0%, #2e86c1 100%);
+        color: white;
+        border: none;
+        padding: 8px 16px;
+        border-radius: 20px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        transition: all 0.3s ease;
+        margin: 8px auto;
+        font-weight: 500;
+        font-size: 0.9rem;
+      }
+
+      .image-download-btn:hover {
+        background: linear-gradient(135deg, #154360 0%, #2471a3 100%);
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(26, 82, 118, 0.3);
+      }
+
+      /* Responsive Design for Images */
+      @media (max-width: 1200px) {
+        .tax-image-container {
+          max-width: 550px;
+          padding: 12px;
+        }
+      }
+
+      @media (max-width: 992px) {
+        .tax-image-container {
+          max-width: 500px;
+          padding: 12px;
+        }
+
+        .tax-image-title {
+          font-size: 1.1rem;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .container-fluid {
+          padding-left: 15px;
+          padding-right: 15px;
+        }
+
+        .word-rotator {
+          font-size: 1.2rem;
+        }
+
+        .payment-methods {
+          justify-content: center;
+        }
+
+        .payment-method {
+          min-width: 80px;
+          padding: 10px;
+        }
+
+        .tax-image-container {
+          max-width: 450px;
+          padding: 10px;
+        }
+
+        .tax-image {
+          max-width: 350px;
+          border-width: 2px;
+        }
+
+        .tax-image-title {
+          font-size: 1.1rem;
+          margin: 12px 0 8px 0;
+        }
+
+        .tax-image-description {
+          font-size: 0.85rem;
+          margin-bottom: 12px;
+        }
+
+        .image-download-btn {
+          padding: 7px 14px;
+          font-size: 0.85rem;
+        }
+      }
+
+      @media (max-width: 576px) {
+        .tax-message {
+          padding: 20px;
+        }
+
+        .word-rotator {
+          font-size: 1.1rem;
+        }
+
+        .payment-method {
+          min-width: 70px;
+          font-size: 0.9rem;
+        }
+
+        .payment-method i {
+          font-size: 1.5rem;
+        }
+
+        .tax-image-container {
+          max-width: 100%;
+          padding: 10px;
+        }
+
+        .tax-image {
+          max-width: 300px;
+          border-radius: 6px;
+          border-width: 2px;
+        }
+
+        .tax-image-title {
+          font-size: 1rem;
+          margin: 10px 0 6px 0;
+        }
+
+        .tax-image-description {
+          font-size: 0.8rem;
+          margin-bottom: 10px;
+        }
+
+        .image-download-btn {
+          padding: 6px 12px;
+          font-size: 0.8rem;
+        }
+      }
+
+      @media (max-width: 400px) {
+        .payment-methods {
+          gap: 10px;
+        }
+
+        .payment-method {
+          min-width: 60px;
+          padding: 8px;
+          font-size: 0.8rem;
+        }
+
+        .payment-method i {
+          font-size: 1.3rem;
+        }
+
+        .tax-image-container {
+          padding: 8px;
+        }
+
+        .tax-image {
+          max-width: 250px;
+          border-radius: 5px;
+        }
+
+        .tax-image-title {
+          font-size: 0.95rem;
+        }
+
+        .tax-image-description {
+          font-size: 0.75rem;
+        }
+      }
+
+      /* Print Styles */
+      @media print {
+        .tax-image {
+          border: 2px solid #000 !important;
+          box-shadow: none !important;
+        }
+
+        .image-download-btn {
+          display: none !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body class="tax-collection-page">
+    <div
+      id="header-placeholder"
+      data-include-html="./includes/header.html"
+    ></div>
+
+    <!-- Main Content Area -->
+    <div class="container-fluid mt-4 px-5">
+      <h1 class="section-title mb-4 text-center">कर संकलन</h1>
+
+      <!-- Tax Message -->
+      <div class="tax-message text-center mb-5">
+        <h1 class="word-rotator slide fw-bold fs-2 mb-3">
+          <span>
+            कृपया घरपट्टी पाणीपट्टि इतर कर भरणा वेळेवर करा व सहकार्य करा.</span
+          >
+        </h1>
+
+        <div class="d-flex justify-content-center gap-4 payment-methods">
+          <div class="payment-method text-center">
+            <i class="fas fa-building fa-2x mb-2"></i>
+            <div>ऑफिस</div>
+          </div>
+          <div class="payment-method text-center">
+            <i class="fas fa-mobile-alt fa-2x mb-2"></i>
+            <div>UPI</div>
+          </div>
+          <div class="payment-method text-center">
+            <i class="fas fa-credit-card fa-2x mb-2"></i>
+            <div>कार्ड</div>
+          </div>
+          <div class="payment-method text-center">
+            <i class="fas fa-landmark fa-2x mb-2"></i>
+            <div>बँक</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- House Tax Section -->
+      <div class="collapse-section mb-3">
+        <div
+          class="collapse-header d-flex justify-content-between align-items-center p-3 bg-light border rounded"
+          data-bs-toggle="collapse"
+          data-bs-target="#houseTax"
+          role="button"
+        >
+          <span><i class="fas fa-home me-2"></i> घरपट्टी कर</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div id="houseTax" class="collapse">
+          <div class="collapse-content p-4 border rounded mt-2">
+            <div class="tax-image-container">
+              <h4 class="tax-image-title">घरपट्टी कर दर</h4>
+              <p class="tax-image-description">वार्षिक घरपट्टी कर दर योजना</p>
+              <img
+                src="./Img/gharpattivihoor.jpg"
+                alt="घरपट्टी कर दर"
+                class="tax-image"
+                onerror="this.src='https://via.placeholder.com/400x300/1a5276/ffffff?text=घरपट्टी+कर+दर+प्रतिमा'"
+              />
+              <a
+                href="./Img/gharpatti.jpg"
+                download="gharpatti-tax-rates.jpg"
+                class="image-download-btn"
+              >
+                <i class="fas fa-download"></i> प्रतिमा डाउनलोड करा
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Water Tax Section -->
+      <div class="collapse-section mb-3">
+        <div
+          class="collapse-header d-flex justify-content-between align-items-center p-3 bg-light border rounded"
+          data-bs-toggle="collapse"
+          data-bs-target="#waterTax"
+          role="button"
+        >
+          <span><i class="fas fa-tint me-2"></i> पाणीपट्टी कर</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div id="waterTax" class="collapse">
+          <div class="collapse-content p-4 border rounded mt-2">
+            <div class="tax-image-container">
+              <h4 class="tax-image-title">पाणीपट्टी कर दर</h4>
+              <p class="tax-image-description">वार्षिक पाणीपट्टी कर दर योजना</p>
+              <img
+                src="./Img/panipattivihoor.jpg"
+                alt="पाणीपट्टी कर दर"
+                class="tax-image"
+                onerror="this.src='https://via.placeholder.com/400x300/1a5276/ffffff?text=पाणीपट्टी+कर+दर+प्रतिमा'"
+              />
+              <a
+                href="./Img/panipatti.jpg"
+                download="panipatti-tax-rates.jpg"
+                class="image-download-btn"
+              >
+                <i class="fas fa-download"></i> प्रतिमा डाउनलोड करा
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Other Taxes Section -->
+      <div class="collapse-section">
+        <div
+          class="collapse-header d-flex justify-content-between align-items-center p-3 bg-light border rounded"
+          data-bs-toggle="collapse"
+          data-bs-target="#otherTaxes"
+          role="button"
+        >
+          <span><i class="fas fa-receipt me-2"></i> इतर कर</span>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div id="otherTaxes" class="collapse">
+          <div class="collapse-content p-4 border rounded mt-2 text-center">
+            <div class="coming-soon">
+              <i class="fas fa-clock fa-3x mb-3 text-secondary"></i>
+              <h4>Coming Soon..</h4>
+              <p>या विभागात लवकरच सामग्री उपलब्ध होईल</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS for collapse functionality -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Footer -->
+    <div
+      id="footer-placeholder"
+      data-include-html="./includes/footer.html"
+    ></div>
+    <script src="./includes/include.js"></script>
+
+    <!-- Popup Overlay -->
+    <div id="popupOverlay" class="popup-overlay" style="display: none">
+      <div class="popup-content">
+        <button class="close-btn" id="closePopup">&times;</button>
+        <img src="./Img/popup.jpeg" alt="Popup" class="popup-image" />
+      </div>
+    </div>
+
+    <script>
+      // Add this script to each HTML page
+      document.addEventListener("DOMContentLoaded", function () {
+        const popupOverlay = document.getElementById("popupOverlay");
+        const closePopup = document.getElementById("closePopup");
+
+        // Check if page was reloaded (not navigation)
+        const isReloaded =
+          performance.getEntriesByType("navigation")[0].type === "reload";
+        const hasSeenPopup = sessionStorage.getItem("hasSeenPopup");
+
+        // Show popup only on reload, not on navigation
+        if (!hasSeenPopup && isReloaded) {
+          popupOverlay.style.display = "flex";
+          sessionStorage.setItem("hasSeenPopup", "true");
+        }
+
+        closePopup.addEventListener("click", function () {
+          popupOverlay.style.display = "none";
+        });
+
+        popupOverlay.addEventListener("click", function (e) {
+          if (e.target === popupOverlay) {
+            popupOverlay.style.display = "none";
+          }
+        });
+
+        // Close with Escape key
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && popupOverlay.style.display === "flex") {
+            popupOverlay.style.display = "none";
+          }
+        });
+      });
+
+      // Accessibility Functions
+      let currentFontSize = 100;
+      let isHighContrast = false;
+      let speech = null;
+
+      function toggleAccessibility() {
+        const panel = document.getElementById("accessibility-panel");
+        if (panel.style.display === "none" || panel.style.display === "") {
+          panel.style.display = "block";
+        } else {
+          panel.style.display = "none";
+        }
+      }
+
+      function increaseFontSize() {
+        currentFontSize += 10;
+        if (currentFontSize > 150) currentFontSize = 150;
+        document.body.style.fontSize = currentFontSize + "%";
+      }
+
+      function decreaseFontSize() {
+        currentFontSize -= 10;
+        if (currentFontSize < 80) currentFontSize = 80;
+        document.body.style.fontSize = currentFontSize + "%";
+      }
+
+      function toggleHighContrast() {
+        isHighContrast = !isHighContrast;
+        if (isHighContrast) {
+          document.body.style.filter = "contrast(150%) brightness(110%)";
+        } else {
+          document.body.style.filter = "none";
+        }
+      }
+
+      function readAloud() {
+        if ("speechSynthesis" in window) {
+          // Stop any ongoing speech
+          window.speechSynthesis.cancel();
+
+          // Get page content (simplified for demo)
+          const content = document.body.innerText;
+
+          // Create and configure speech
+          const utterance = new SpeechSynthesisUtterance(content);
+          utterance.rate = 0.9;
+          utterance.pitch = 1;
+          utterance.volume = 0.8;
+
+          // Speak the text
+          window.speechSynthesis.speak(utterance);
+          speech = utterance;
+        } else {
+          alert("Sorry, your browser does not support text-to-speech.");
+        }
+      }
+
+      function stopReading() {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+        }
+      }
+
+      function resetAccessibility() {
+        currentFontSize = 100;
+        isHighContrast = false;
+        document.body.style.fontSize = "100%";
+        document.body.style.filter = "none";
+        document.body.classList.remove("dark-mode");
+        stopReading();
+      }
+
+      // Close panel when clicking outside
+      document.addEventListener("click", function (event) {
+        const panel = document.getElementById("accessibility-panel");
+        const button = document.querySelector(".accessibility-btn");
+
+        if (
+          panel.style.display === "block" &&
+          !panel.contains(event.target) &&
+          !button.contains(event.target)
+        ) {
+          panel.style.display = "none";
+        }
+      });
+
+      // Simple visitor counter
+      let visitorCount = 12896;
+      function updateVisitorCounter() {
+        visitorCount++;
+        document.getElementById("visitorCounter").textContent =
+          visitorCount.toLocaleString("en-IN");
+      }
+
+      // Update counter on page load
+      updateVisitorCounter();
+    </script>
+    <div id="popupOverlay" class="popup-overlay" style="display: none">
+      <div class="popup-content">
+        <button class="close-btn" id="closePopup">&times;</button>
+        <img src="./Img/popup.jpeg" alt="Popup" class="popup-image" />
+      </div>
+    </div>
+
+    <script>
+      // Add this script to each HTML page
+      document.addEventListener("DOMContentLoaded", function () {
+        const popupOverlay = document.getElementById("popupOverlay");
+        const closePopup = document.getElementById("closePopup");
+
+        // Check if page was reloaded or it's first visit
+        const isReloaded = performance.navigation.type === 1;
+        const hasSeenPopup = sessionStorage.getItem("hasSeenPopup");
+
+        // Show popup on first visit OR page reload
+        if (!hasSeenPopup || isReloaded) {
+          popupOverlay.style.display = "flex";
+          sessionStorage.setItem("hasSeenPopup", "true");
+        }
+
+        closePopup.addEventListener("click", function () {
+          popupOverlay.style.display = "none";
+        });
+
+        popupOverlay.addEventListener("click", function (e) {
+          if (e.target === popupOverlay) {
+            popupOverlay.style.display = "none";
+          }
+        });
+
+        // Close with Escape key
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && popupOverlay.style.display === "flex") {
+            popupOverlay.style.display = "none";
+          }
+        });
+      });
+    </script>
+    <script type="text/javascript">
+      function googleTranslateElementInit() {
+        new google.translate.TranslateElement(
+          {
+            pageLanguage: "mr",
+            includedLanguages: "mr,en",
+            layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+          },
+          "google_translate_element"
+        );
+      }
+    </script>
+    <script
+      type="text/javascript"
+      src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
+    ></script>
+  </body>
+</html>

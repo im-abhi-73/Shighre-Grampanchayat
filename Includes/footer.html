@@ -1,0 +1,228 @@
+<footer class="footer pt-5">
+  <div class="footer-pattern"></div>
+  <div class="container footer-content">
+    <div class="row">
+      <div class="col-md-4 mb-4">
+        <h5 class="footer-title">ग्रामपंचायतीची सर्वसाधारण माहिती</h5>
+        <p>
+          ग्रामपंचायतीचे नाव : शिघ्रे,ग्रामपंचायत <br />
+          स्थापना : 02 ऑक्टोबर 1959 <br />
+          Email ID: gpshighre8@gmail.com<br />
+          सेन्सस कोड : 549703 <br />
+          तालुक्यापासून अंतर : 2 कि.मी. <br />
+          जिल्हा मुख्यालयापासून अंतर : 50 कि.मी.
+        </p>
+        <div class="social-links">
+          <a href="#" target="_blank" class="facebook" title="Facebook">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+          <a href="#" target="_blank" class="whatsapp" title="Whatsapp">
+            <i class="fab fa-whatsapp"></i>
+          </a>
+          <a href="#" target="_blank" class="instagram" title="Instagram">
+            <i class="fab fa-instagram"></i>
+          </a>
+          <a href="#" target="_blank" class="youtube" title="YouTube">
+            <i class="fab fa-youtube"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <h5 class="footer-title">द्रुत लिंक</h5>
+        <div class="quick-links">
+          <a href="./">मुख्य पृष्ठ</a>
+          <a href="./villageinfo.html">ग्रामपंचायती विषयी</a>
+          <a href="./villageinfo.html">आर्थिक माहिती</a>
+          <a href="./fifteen.html">योजना व कामे</a>
+          <a href="./services.html">ऑनलाइन सेवा</a>
+          <a href="./#gallery">गॅलरी</a>
+          <a href="./impnumbers.html">संपर्क</a>
+          <a href="./sitemap.html">🌐 साईटमॅप</a>
+        </div>
+      </div>
+
+      <div class="col-md-4 mb-4">
+        <h5 class="footer-title">संपर्क</h5>
+        <div class="contact-info">
+          <p>
+            <i class="fas fa-map-marker-alt"></i>
+            <span>
+              ग्रामपंचायत शिघ्रे,
+              <br />
+              ता.मुरुड, जि. रायगड,
+              <br />
+              पिन.402401
+            </span>
+          </p>
+          <p>
+            <i class="fas fa-phone-alt"></i>
+            <span>+९१ ९३२१६६६४२४</span>
+          </p>
+          <p>
+            <i class="fas fa-envelope"></i>
+            <span>gpshighre8@gmail.com</span>
+          </p>
+          <p>
+            <i class="fas fa-clock"></i>
+            <span>सोम - शनि : सकाळी ०९ - सायंकाळी ०५ </span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Copyright -->
+  <div class="copyright text-center mt-4">
+    <div class="container">
+      <p class="mb-2">© 2025 विहूर ग्रामपंचायत. सर्व हक्क राखीव.</p>
+      <p class="mb-2">
+        <span class="visitor-count">
+          <i class="fas fa-eye me-1"></i>
+          <span id="visitorCounter">12896</span> भेटी
+        </span>
+      </p>
+      <p class="mb-0">
+        Design & Developed By
+        <a href="#" class="developer-link">KUMIRADI INFOTECH </a>
+        [7507962607]
+      </p>
+    </div>
+  </div>
+</footer>
+
+<!-- Accessibility Button -->
+<button
+  class="accessibility-btn"
+  onclick="toggleAccessibility()"
+  title="Accessibility Options"
+>
+  <i class="fas fa-universal-access"></i>
+</button>
+
+<!-- Accessibility Panel -->
+<div id="accessibility-panel">
+  <div class="panel-header">
+    <h6>Accessibility Options</h6>
+    <button class="close-panel" onclick="toggleAccessibility()">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+  <div class="accessibility-option">
+    <button class="font-size-btn" onclick="increaseFontSize()">
+      <i class="fas fa-text-height"></i> Increase Text Size
+    </button>
+  </div>
+  <div class="accessibility-option">
+    <button class="font-size-btn" onclick="decreaseFontSize()">
+      <i class="fas fa-text-width"></i> Decrease Text Size
+    </button>
+  </div>
+  <div class="accessibility-option">
+    <button class="contrast-btn" onclick="toggleHighContrast()">
+      <i class="fas fa-adjust"></i> High Contrast
+    </button>
+  </div>
+  <div class="accessibility-option">
+    <button class="font-size-btn" onclick="readAloud()">
+      <i class="fas fa-volume-up"></i> Read Aloud
+    </button>
+  </div>
+  <div class="accessibility-option">
+    <button class="font-size-btn" onclick="stopReading()">
+      <i class="fas fa-stop"></i> Stop Reading
+    </button>
+  </div>
+  <div class="accessibility-option">
+    <button class="reset-btn" onclick="resetAccessibility()">
+      <i class="fas fa-redo"></i> Reset All
+    </button>
+  </div>
+</div>
+<script>
+  // Accessibility Functions
+  let currentFontSize = 100;
+  let isHighContrast = false;
+  let speech = null;
+
+  function toggleAccessibility() {
+    const panel = document.getElementById("accessibility-panel");
+    if (panel.style.display === "none" || panel.style.display === "") {
+      panel.style.display = "block";
+    } else {
+      panel.style.display = "none";
+    }
+  }
+
+  function increaseFontSize() {
+    currentFontSize += 10;
+    if (currentFontSize > 150) currentFontSize = 150;
+    document.body.style.fontSize = currentFontSize + "%";
+  }
+
+  function decreaseFontSize() {
+    currentFontSize -= 10;
+    if (currentFontSize < 80) currentFontSize = 80;
+    document.body.style.fontSize = currentFontSize + "%";
+  }
+
+  function toggleHighContrast() {
+    isHighContrast = !isHighContrast;
+    if (isHighContrast) {
+      document.body.style.filter = "contrast(150%) brightness(110%)";
+    } else {
+      document.body.style.filter = "none";
+    }
+  }
+
+  function readAloud() {
+    if ("speechSynthesis" in window) {
+      // Stop any ongoing speech
+      window.speechSynthesis.cancel();
+
+      // Get page content (simplified for demo)
+      const content = document.body.innerText;
+
+      // Create and configure speech
+      const utterance = new SpeechSynthesisUtterance(content);
+      utterance.rate = 0.9;
+      utterance.pitch = 1;
+      utterance.volume = 0.8;
+
+      // Speak the text
+      window.speechSynthesis.speak(utterance);
+      speech = utterance;
+    } else {
+      alert("Sorry, your browser does not support text-to-speech.");
+    }
+  }
+
+  function stopReading() {
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+  }
+
+  function resetAccessibility() {
+    currentFontSize = 100;
+    isHighContrast = false;
+    document.body.style.fontSize = "100%";
+    document.body.style.filter = "none";
+    document.body.classList.remove("dark-mode");
+    stopReading();
+  }
+
+  // Close panel when clicking outside
+  document.addEventListener("click", function (event) {
+    const panel = document.getElementById("accessibility-panel");
+    const button = document.querySelector(".accessibility-btn");
+
+    if (
+      panel.style.display === "block" &&
+      !panel.contains(event.target) &&
+      !button.contains(event.target)
+    ) {
+      panel.style.display = "none";
+    }
+  });
+</script>
